@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611290247',
+  BUILD: '202611290305',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -32,7 +32,7 @@ var CONFIG = {
   // куда ведёт кнопка «Забрать в чате» у нового скилла; пусто: в чат потока
   SKILLS_URL: 'https://t.me/c/3987431320/2',
   // картинки ачивок: квадратные, рамку и свечение рисует страница
-  ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg' },
+  ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg', tamer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-tamer.jpg' },
   // автоматоны: один спрайт-лист 3×3 на прозрачном фоне
   AUTOMATON_SHEET: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/automatons.png',
   // Музыка на время создания персонажа. Пусто = встроенный синтезаторный трек.
@@ -2049,7 +2049,8 @@ function evolution(q, from, to, oldImg, newImg) {
 var ACHIEVEMENTS = [
   { id: 'pioneer', key: 'первопроходец', title: 'Первопроходец', desc: 'За выполнение всех доступных квестов в первый день запуска «Апгрейда».' },
   { id: 'vanguard', key: 'авангард', title: 'Авангард', desc: 'За одно из трёх первых мест в сдаче главного квеста недели.' },
-  { id: 'saturday', key: 'субботний апгрейд', alias: ['субботний'], title: 'Субботний апгрейд', desc: 'За два главных урока первой недели, просмотренные в выходные.' }
+  { id: 'saturday', key: 'субботний апгрейд', alias: ['субботний'], title: 'Субботний апгрейд', desc: 'За два главных урока первой недели, просмотренные в выходные.' },
+  { id: 'tamer', key: 'укротитель машин', alias: ['укротитель'], title: 'Укротитель машин', desc: 'За одно из первых мест в своём классе по сдаче квеста второй недели: двое первых упаковщиков, двое первых контентщиков и трое первых стратегов.' }
 ];
 var BOARD_MIN = 4; // сколько ячеек на доске минимум, пустые закрыты замком
 function myAchievements() {
