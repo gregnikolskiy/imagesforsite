@@ -1178,3 +1178,9 @@
 #ug-root .ug-ap .ug-p{max-width:none}
 #ug-root .ug-ap-side .ug-btn.is-sure{animation:ug-ap-sure 1.4s ease-in-out infinite}
 @keyframes ug-ap-sure{50%{filter:brightness(1.18) drop-shadow(0 0 16px var(--acc))}}
+#ug-root .ug-prompt.is-long{max-height:150px;overflow:hidden;position:relative;font-size:13px}
+#ug-root .ug-prompt.is-long::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(to bottom,rgba(12,15,26,0),var(--panel))}
+#ug-root .ug-prompt.is-long.is-open{max-height:none;overflow:visible}
+#ug-root .ug-prompt.is-long.is-open::after{display:none}
+#ug-root .ug-prompt-more{margin-top:8px;padding:0;background:none;border:0;color:var(--acc);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#ug-root .ug-prompt-more:hover{text-decoration:underline}
