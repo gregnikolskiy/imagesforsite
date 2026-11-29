@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611271039',
+  BUILD: '202611290211',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -16,7 +16,7 @@ var CONFIG = {
   IMAGES: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-strategist.jpg' } },
   // LEVEL_IMAGES — облик персонажа по уровням: с какого уровня какая картинка.
   // Профиль и экран «Персонаж создан». Уровень 1–9 — стартовый облик; 10, 20… добавишь позже.
-  LEVEL_IMAGES: { 1: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-strategist.jpg' } }, 10: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-strategist.jpg' } } },
+  LEVEL_IMAGES: { 1: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-strategist.jpg' } }, 10: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-strategist.jpg' } }, 20: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-strategist.jpg' } } },
   // Картинки на экране выбора пола (необязательно)
   GENDER_IMAGES: { m: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/gender-m.jpg', f: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/gender-f.jpg' },
   // Фоны: город (вход и загрузка), деревня (лор), родная планета персонажа (окно «История персонажа»)
@@ -33,6 +33,8 @@ var CONFIG = {
   SKILLS_URL: 'https://t.me/c/3987431320/2',
   // картинки ачивок: квадратные, рамку и свечение рисует страница
   ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg' },
+  // автоматоны: один спрайт-лист 3×3 на прозрачном фоне
+  AUTOMATON_SHEET: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/automatons.png',
   // Музыка на время создания персонажа. Пусто = встроенный синтезаторный трек.
   // Можно вставить ссылку на mp3 с бесплатной лицензией.
   MUSIC_URL: ''
@@ -259,9 +261,9 @@ function levelImage(g, cls, lvl) {
   });
   return best;
 }
-function avatar(g, cls, lvl) {
+function avatar(g, cls, lvl, extra) {
   var url = levelImage(g, cls, lvl);
-  return url ? '<div class="ug-portrait"><img src="' + esc(url) + '" alt=""></div>' : portrait(g, cls, true);
+  return url ? '<div class="ug-portrait"><img src="' + esc(url) + '" alt="">' + (extra || '') + '</div>' : portrait(g, cls, true);
 }
 function portrait(g, cls, noLabel) {
   var url = (CONFIG.IMAGES[g] || {})[cls];
@@ -330,6 +332,13 @@ function demoPost(b) {
     var pl = db.players[nick]; if (!pl) return { ok: false, error: 'no_player' };
     pl.lessons = pl.lessons || []; if (pl.lessons.indexOf(b.lesson) < 0) pl.lessons.push(b.lesson);
     demoDb.save(db); return { ok: true, player: demoDb.view(pl), settings: db.settings };
+  }
+  if (b.action === 'automaton') {
+    var pa = db.players[nick]; if (!pa) return { ok: false, error: 'no_player' };
+    if (!autoBy(b.automaton)) return { ok: false, error: 'bad_automaton' };
+    if (pa.weapon) return { ok: false, error: 'already' };
+    pa.weapon = autoBy(b.automaton).name; demoDb.save(db);
+    return { ok: true };
   }
   if (b.action === 'seen') {
     var pz = db.players[nick]; if (!pz) return { ok: false, error: 'no_player' };
@@ -1477,7 +1486,7 @@ function screenDash() {
       '<button class="ug-link" data-act="logout">' + ico('swap') + 'Сменить игрока</button></header>' +
       '<div class="ug-dash">' +
         '<aside class="ug-hero">' +
-          '<div class="ug-hero-img" data-act="poke" title="Нажми на персонажа">' + avatar(g, k, lvl) + '<div class="ug-frame"></div><div class="ug-bubble" id="ug-bubble"></div>' +
+          '<div class="ug-hero-img" data-act="poke" title="Нажми на персонажа">' + avatar(g, k, lvl, autoLayer(autoOf(), k)) + '<div class="ug-frame"></div><div class="ug-bubble" id="ug-bubble"></div>' +
             // уровень лежит поверх нижней части портрета, чтобы доска достижений помещалась в экран
             '<div class="ug-level is-over" id="ug-level"><div class="ug-level-row"><div class="ug-level-num"><span id="ug-lvl-n">' + fromLvl + '</span><small>/ ' + MAX_LVL + '</small></div><div class="ug-level-lbl">УРОВЕНЬ</div></div>' +
             '<div class="ug-segs" id="ug-segs">' + segs + '</div><div class="ug-segs-cap mono">' + caps + '</div></div></div>' +
@@ -1530,34 +1539,140 @@ function petCard() {
       '<path d="M8 33l6 3 5-4 5 4 5-4 5 4 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' +
       '<text x="24" y="26" text-anchor="middle" font-family="Russo One,Unbounded,sans-serif" font-size="17" fill="currentColor">?</text></svg>' +
     '</div>' +
-    '<div><div class="ug-pet-t">Питомец</div><div class="ug-pet-d">' + ico('lock') + 'на 20 уровне</div></div></div>';
+    '<div><div class="ug-pet-t">Питомец</div><div class="ug-pet-d">' + ico('lock') + 'на 30 уровне</div></div></div>';
 }
 
-/* секретное оружие: открывается на уровне WEAPON_LVL (после третьей недели) */
-var WEAPON_LVL = 30;
+/* автоматон: игрок выбирает его сам на уровне AUTOMATON_LVL, когда засчитан главный квест второй недели.
+   В таблице, в колонке «автоматон», лежит его название. Порядок в списке повторяет спрайт-лист 3×3. */
+var AUTOMATON_LVL = 20;
+var AUTOMATONS = [
+  { id: 'guard',  name: 'Страж',   cls: 'packer' },     { id: 'hauler', name: 'Тягач',   cls: 'packer' },     { id: 'orbit',  name: 'Орбита', cls: 'packer' },
+  { id: 'wedge',  name: 'Клин',    cls: 'strategist' }, { id: 'crab',   name: 'Крабик',   cls: 'strategist' }, { id: 'probe',  name: 'Зонд',   cls: 'strategist' },
+  { id: 'shard',  name: 'Кристаллик', cls: 'content' },    { id: 'hatter', name: 'Призрак', cls: 'content' },    { id: 'spider', name: 'Паучок', cls: 'content' }
+];
+function autoBy(v) {
+  v = String(v || '').trim().toLowerCase();
+  return AUTOMATONS.filter(function (a) { return a.id === v || a.name.toLowerCase() === v; })[0] || null;
+}
+function autoOf() { return CONFIG.AUTOMATON_SHEET ? autoBy(S.player && S.player.weapon) : null; }
+function autoOpen() { return !!CONFIG.AUTOMATON_SHEET && level() >= AUTOMATON_LVL; }
+function autoSprite(a) {
+  var i = AUTOMATONS.indexOf(a);
+  return '<i class="ug-auto-sp" style="background-position:' + (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%"></i>';
+}
+// автоматон парит у плеча персонажа: у стратега справа (слева посох), у упаковщика и контентщика слева
+function autoLayer(a, cls) {
+  if (!a) return '';
+  return '<div class="ug-auto-layer"><div class="ug-auto' + (cls === 'strategist' ? ' is-right' : '') + '" style="--tc:' + CLASSES[a.cls].color + '">' + autoSprite(a) + '</div></div>';
+}
+var CORE_SVG = '<svg viewBox="0 0 48 56" aria-hidden="true" class="ug-core">' +
+  '<g class="ug-core-orbit"><ellipse cx="24" cy="28" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>' +
+  '<circle cx="46" cy="28" r="1.8" fill="currentColor"/></g>' +
+  '<path d="M24 5l17 10v26L24 51 7 41V15z" fill="rgba(255,255,255,.05)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+  '<path d="M24 13l10 6v14l-10 6-10-6V19z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
+  '<path d="M7 15l6 3.5M41 15l-6 3.5M24 51v-7" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
+  '<text x="24" y="33.5" text-anchor="middle" font-family="Russo One,Unbounded,sans-serif" font-size="15" fill="currentColor">?</text></svg>';
 function weaponCard() {
-  var w = S.player && S.player.weapon;
+  var a = autoOf(), w = S.player && S.player.weapon;
+  if (a) {
+    return '<div class="ug-petcard ug-weapon is-open has-auto" data-act="weapon" style="--tc:' + CLASSES[a.cls].color + '">' +
+      '<div class="ug-pet-egg">' + autoSprite(a) + '</div>' +
+      '<div><div class="ug-pet-k mono">Автоматон</div><div class="ug-pet-t">' + esc(a.name) + '</div></div></div>';
+  }
   if (w) {
     return '<div class="ug-petcard ug-weapon is-open" data-act="weapon"><div class="ug-pet-egg">' + ico('bolt') + '</div>' +
       '<div><div class="ug-pet-k mono">Автоматон</div><div class="ug-pet-t">' + esc(w) + '</div></div></div>';
   }
-  return '<div class="ug-petcard ug-weapon" data-act="weapon"><div class="ug-pet-egg">' +
-      '<svg viewBox="0 0 48 56" aria-hidden="true" class="ug-core">' +
-      '<g class="ug-core-orbit"><ellipse cx="24" cy="28" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>' +
-      '<circle cx="46" cy="28" r="1.8" fill="currentColor"/></g>' +
-      '<path d="M24 5l17 10v26L24 51 7 41V15z" fill="rgba(255,255,255,.05)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
-      '<path d="M24 13l10 6v14l-10 6-10-6V19z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
-      '<path d="M7 15l6 3.5M41 15l-6 3.5M24 51v-7" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
-      '<text x="24" y="33.5" text-anchor="middle" font-family="Russo One,Unbounded,sans-serif" font-size="15" fill="currentColor">?</text></svg>' +
-    '</div>' +
-    '<div><div class="ug-pet-t">Автоматон</div><div class="ug-pet-d">' + ico('lock') + 'на ' + WEAPON_LVL + ' уровне</div></div></div>';
+  if (autoOpen()) {
+    return '<div class="ug-petcard ug-weapon is-pick" data-act="auto-open"><span class="ug-pet-new">выбери</span><div class="ug-pet-egg">' + CORE_SVG + '</div>' +
+      '<div><div class="ug-pet-t">Автоматон</div><div class="ug-pet-d">ждёт тебя в зале</div></div></div>';
+  }
+  return '<div class="ug-petcard ug-weapon" data-act="weapon"><div class="ug-pet-egg">' + CORE_SVG + '</div>' +
+    '<div><div class="ug-pet-t">Автоматон</div><div class="ug-pet-d">' + ico('lock') + 'на ' + AUTOMATON_LVL + ' уровне</div></div></div>';
 }
 var WEAPON_LINES = [
-  'В мастерской Гавани тебя ждёт списанный автоматон. Пока он спит.',
-  'Мастера говорят, что приручить автоматона можно на ' + WEAPON_LVL + ' уровне.',
+  'В мастерской Квартала тебя ждёт списанный автоматон. Пока он спит.',
+  'Мастера говорят, что приручить автоматона можно на ' + AUTOMATON_LVL + ' уровне.',
   'Приручённый автоматон работает за целую мастерскую.',
-  'Его щель-глаз пока горит красным. После приручения станет бирюзовой.'
+  'Его щель-глаз пока горит красным. После приручения цвет сменится.'
 ];
+// почему автоматон появляется именно сейчас: строка в окне нового облика
+function autoWhy() {
+  return 'Всю неделю ты ' + gw('учился', 'училась') + ' приручать списанных автоматонов Монолита. Главный квест сдан, и теперь один из них пойдёт с тобой. Выбери, кто это будет.';
+}
+/* окно выбора: слева персонаж, на нём примеряется автоматон, справа плитка 3×3 */
+function autoPicker() {
+  if (autoOf()) return; // выбор окончательный
+  var g = genKey(), k = clsKey(), c = (CLASSES[k] || CLASSES.packer).color;
+  // ряд своего цвета идёт первым, и первый автоматон из него сразу стоит у персонажа
+  var order = AUTOMATONS.filter(function (a) { return a.cls === k; }).concat(AUTOMATONS.filter(function (a) { return a.cls !== k; }));
+  var first = order[0];
+  S.autoTry = first.id; S.autoBusy = false; S.autoSure = '';
+  var img = levelImage(g, k, Math.max(level(), AUTOMATON_LVL));
+  var tiles = order.map(function (a) {
+    return '<button type="button" class="ug-ap-tile' + (a === first ? ' is-on' : '') + '" data-act="auto-try" data-id="' + a.id + '" style="--tc:' + CLASSES[a.cls].color + '">' +
+      autoSprite(a) + '<span>' + esc(a.name) + '</span></button>';
+  }).join('');
+  modal('<div class="ug-ap">' +
+    '<div class="ug-kicker">// уровень ' + AUTOMATON_LVL + ' · приручение</div>' +
+    '<h2 class="ug-h2">Выбери автоматона</h2>' +
+    '<p class="ug-p">Примерь любого из девяти списанных автоматонов Монолита и забери того, кто нравится. Цвет не привязан к классу. Автоматон выбирается один раз, сменить его потом нельзя.</p>' +
+    '<div class="ug-ap-body">' +
+      '<div class="ug-ap-hero"><div class="ug-portrait">' + (img ? '<img src="' + esc(img) + '" alt="">' : '') + '<div id="ug-ap-layer">' + autoLayer(first, k) + '</div></div>' +
+        '<div class="ug-ap-cur"><span class="mono">с тобой</span><b id="ug-ap-name">' + esc(first.name) + '</b></div></div>' +
+      '<div class="ug-ap-side"><div class="ug-ap-grid">' + tiles + '</div>' +
+        '<div class="ug-dialog-actions"><button class="ug-btn" data-act="auto-pick" id="ug-ap-go">Выбрать</button></div></div>' +
+    '</div>' +
+  '</div>', c, 'ug-ap-dialog');
+}
+function autoTry(id) {
+  var a = autoBy(id); if (!a || S.autoBusy) return;
+  S.autoTry = a.id; S.autoSure = '';
+  var go = root.querySelector('#ug-ap-go'); if (go) { go.textContent = 'Выбрать'; go.classList.remove('is-sure'); }
+  root.querySelectorAll('.ug-ap-tile').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-id') === a.id); });
+  var layer = root.querySelector('#ug-ap-layer'), name = root.querySelector('#ug-ap-name');
+  if (layer) layer.innerHTML = autoLayer(a, clsKey());
+  if (name) { name.textContent = a.name; name.style.color = CLASSES[a.cls].color; }
+  music.sfx('tick');
+}
+function autoPick() {
+  var a = autoBy(S.autoTry), btn = root.querySelector('#ug-ap-go');
+  if (!a || S.autoBusy || !S.player) return;
+  if (autoOf()) { closeModal(); return; }
+  // выбор окончательный, поэтому первое нажатие только переспрашивает
+  if (S.autoSure !== a.id) {
+    S.autoSure = a.id;
+    if (btn) { btn.textContent = 'Подтвердить: ' + a.name; btn.classList.add('is-sure'); }
+    music.sfx('tick');
+    return;
+  }
+  var label = btn ? btn.innerHTML : '';
+  var fail = function () {
+    S.autoBusy = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
+    toast('Не получилось сохранить выбор. Попробуй ещё раз.');
+  };
+  S.autoBusy = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Сохраняем…'; }
+  apiPost({ action: 'automaton', nick: S.nick, automaton: a.name }).then(function (res) {
+    if (res && res.error === 'already') { S.autoBusy = false; closeModal(); toast('Автоматон уже выбран. Обнови страницу.'); return; }
+    if (!res || !res.ok) { if (!(res && res.needPin)) fail(); return; }
+    S.autoBusy = false;
+    S.player.weapon = a.name;
+    autoRefresh();
+    closeModal();
+    achievement(a.name + ' теперь с тобой', 'Автоматон приручён');
+  }).catch(fail);
+}
+// после выбора обновляем дашборд на месте: автоматон у персонажа и карточка под ним
+function autoRefresh() {
+  var p = root.querySelector('.ug-hero-img .ug-portrait'), a = autoOf();
+  if (p) {
+    var old = p.querySelector('.ug-auto-layer'); if (old) old.remove();
+    if (a && p.querySelector('img')) p.insertAdjacentHTML('beforeend', autoLayer(a, clsKey()));
+  }
+  var card = root.querySelector('.ug-loot .ug-weapon'); if (card) card.outerHTML = weaponCard();
+}
 var weaponN = 0;
 
 /* интерактив дашборда */
@@ -1878,6 +1993,7 @@ function evolution(q, from, to, oldImg, newImg) {
     var b = (j / 22) * Math.PI * 2, rr = 140 + (j % 4) * 34;
     sparks += '<i style="--x:' + Math.round(Math.cos(b) * rr) + 'px;--y:' + Math.round(Math.sin(b) * rr) + 'px;animation-delay:' + (j % 5) * 0.03 + 's"></i>';
   }
+  var pick = !!S.player && to >= AUTOMATON_LVL && !!CONFIG.AUTOMATON_SHEET && !autoOf() && !(S.player.weapon);
   modal('<div class="ug-evo is-intro" style="--cc:' + c + '">' +
     '<div class="ug-kicker">// квест засчитан · «' + esc(q.title) + '»</div>' +
     '<div class="ug-evo-lvl"><span class="ug-evo-lvl-k">LEVEL</span> <b id="ug-evo-n">' + from + '</b></div>' +
@@ -1892,7 +2008,10 @@ function evolution(q, from, to, oldImg, newImg) {
     '<div class="ug-evo-end">' +
       '<h2 class="ug-h2">Новый облик</h2>' +
       '<p class="ug-p">Гриша утвердил квест, персонаж достиг ' + to + ' уровня и прокачался. Так он выглядел раньше, а так выглядит теперь.</p>' +
-      '<div class="ug-dialog-actions"><button class="ug-btn" data-act="close">Вперёд</button></div>' +
+      (pick ? '<p class="ug-p ug-evo-why">' + esc(autoWhy()) + '</p>' : '') +
+      '<div class="ug-dialog-actions">' + (pick
+        ? '<button class="ug-btn" data-act="auto-open">Выбрать автоматона</button>'
+        : '<button class="ug-btn" data-act="close">Вперёд</button>') + '</div>' +
     '</div>' +
   '</div>', c, 'ug-congrats ug-evo-dialog');
   var box = root.querySelector('.ug-evo'), num = root.querySelector('#ug-evo-n');
@@ -1948,6 +2067,7 @@ var OCT = (function () {
   return 'polygon(' + pts.map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(',') + ')';
 })();
 root.style.setProperty('--oct', OCT);
+if (CONFIG.AUTOMATON_SHEET) root.style.setProperty('--auto-sheet', 'url("' + CONFIG.AUTOMATON_SHEET + '")');
 function badgeHtml(a, extra) {
   var img = (CONFIG.ACH_IMAGES || {})[a.id];
   return '<div class="ug-badge ' + (extra || '') + '"><div class="ug-badge-o"><div class="ug-badge-f"><div class="ug-badge-l">' +
@@ -2722,7 +2842,7 @@ function demoPanel() {
     '<button data-act="demo-rework">Вернуть на доработку</button>' +
     '<button data-act="demo-week">Открыть следующую неделю</button>' +
     '<button data-act="demo-pet">Выдать питомца</button>' +
-    '<button data-act="demo-weapon">Выдать автоматона</button>' +
+    '<button data-act="demo-weapon">Выбрать автоматона</button>' +
     '<button data-act="demo-ach">Выдать следующую ачивку</button>' +
     '<button data-act="demo-evo">Показать прокачку облика</button>' +
     '<button data-act="demo-reset">Сбросить всё</button></div>';
@@ -2755,7 +2875,10 @@ var ACTIONS = {
   poke: poke,
   egg: function (el) { eggPoke(el); },
   weapon: function (el) {
+    var mine = autoOf();
+    if (mine) { toast(mine.name + ' уже с тобой. Автоматон выбирается один раз.'); return; }
     if (S.player && S.player.weapon) { toast(S.player.weapon); return; }
+    if (autoOpen()) { autoPicker(); return; }
     var egg = el.querySelector('.ug-pet-egg');
     if (egg) { egg.classList.remove('is-shake'); void egg.offsetWidth; egg.classList.add('is-shake'); }
     toast(WEAPON_LINES[weaponN++ % WEAPON_LINES.length]);
@@ -2783,6 +2906,10 @@ var ACTIONS = {
   'lesson': function (el) { openLesson(el.getAttribute('data-l')); },
   'lesson-done': function (el) { markWatched(el.getAttribute('data-l')); },
   // из урока к инвентарю: закрываем окно, едем к скиллам и один раз подсвечиваем панель
+  // из окна нового облика в выбор автоматона: рост уровня и ачивки подождут, пока игрок выбирает
+  'auto-open': function () { var keep = S.afterClose; S.afterClose = null; autoPicker(); S.afterClose = keep; },
+  'auto-try': function (el) { autoTry(el.getAttribute('data-id')); },
+  'auto-pick': function () { autoPick(); },
   'copy-prompt': function (el) { var t = PROMPTS[+el.getAttribute('data-p')]; if (t) copy(t, 'Промпт скопирован'); },
   'goto-skills': function () {
     closeModal();
@@ -2831,11 +2958,12 @@ var ACTIONS = {
     imgReady([chapterImgs(n)[1]], function () { setTimeout(function () { chapterWindow(n, 'hall'); }, Math.max(0, 450 - (Date.now() - t0))); }, 4000);
   },
   'demo-evo': function () {
-    var g = genKey(), k = clsKey(), a = levelImage(g, k, 5), b = levelImage(g, k, 10);
-    if (a && b) { DEMO_EVO = true; evolution({ title: 'Анализ проекта' }, 5, 10, a, b); }
+    var g = genKey(), k = clsKey(), to = lookTier(level()) || 10, from = to > 10 ? to - 10 : 5;
+    var a = levelImage(g, k, to - 1), b = levelImage(g, k, to), q = QUESTS.filter(function (x) { return x.lvl === to; })[0];
+    if (a && b && a !== b) { DEMO_EVO = true; evolution(q ? questView(q) : { title: 'Новый уровень' }, from, to, a, b); }
   },
   'demo-ach': function () { demoMutate(function (db) { var p = db.players[S.nick]; if (!p) return; p.achievements = p.achievements || []; var next = ACHIEVEMENTS.filter(function (a) { return p.achievements.indexOf(a.id) < 0; })[0]; if (next) p.achievements.push(next.id); }); },
-  'demo-weapon': function () { demoMutate(function (db) { var p = db.players[S.nick]; if (p) p.weapon = 'Автоматон «Искра»'; }); },
+  'demo-weapon': function () { var db = demoDb.load(), p = db.players[S.nick]; if (p) { p.weapon = ''; demoDb.save(db); } if (S.player) S.player.weapon = ''; autoRefresh(); autoPicker(); },
   'demo-reset': function () { store.del('ug_demo_db'); store.del('ug_nick'); if (S.nick) store.del('ug_seen_' + S.nick); setHash(''); location.reload(); }
 };
 root.addEventListener('click', function (e) {
@@ -2929,6 +3057,7 @@ var preloaded = [];
   // картинки глав сюжета: окно главы открывается сразу после входа, поэтому качаем их первыми
   var chap = [];
   Object.keys(CONFIG.CHAPTER_IMAGES || {}).forEach(function (n) { var c = CONFIG.CHAPTER_IMAGES[n]; chap.push(c.ferry, c.hall); });
+  lvl.push(CONFIG.AUTOMATON_SHEET);
   var flow = [CONFIG.CITY_IMAGE].concat(chap, thumbs, [CONFIG.VILLAGE_IMAGE, CONFIG.GENDER_IMAGES.m, CONFIG.GENDER_IMAGES.f], cls, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], lvl, fulls);
   if (startNick) flow = [CONFIG.CITY_IMAGE].concat(chap, lvl, thumbs, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], fulls, flow);
   var seen = {}, queue = flow.filter(function (u) { if (!u || seen[u] || /^data:/.test(u)) return false; seen[u] = 1; return true; });
