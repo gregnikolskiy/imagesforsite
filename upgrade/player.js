@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611290305',
+  BUILD: '202611291432',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -2209,10 +2209,9 @@ var LESSONS = {
         text: 'Сгенерируй мне фотореалистичное изображение, которое встанет на место серого прямоугольника с этого скриншота. Я сам его вставлю в этот слайд, отдай мне только само изображение. Учти контекст слайда и соотношение сторон изображения.' }] },
     { id: 'w2-p3', cls: 'packer', title: 'Как я пишу продающие смыслы на сайты и презентации?', workshop: true, date: '25.11', video: 'https://play.boomstream.net/hjjxqrka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:e94c045c0cbbabb91e811a0abc9ad718/bcwSsy3z-a7.jpg' },
     { id: 'w2-p4', cls: 'packer', title: 'Разборы смыслов на реальных сайтах, практика', workshop: true, date: '25.11', video: 'https://play.boomstream.net/WsrvDpHT?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:91571533ba8e0f5431a803c329df2f2e/wQxNh18L-a1.jpg' },
-    { id: 'w2-p6', cls: 'packer', title: 'Как перетащить прототипы/дизайн из ИИ в Figma?', date: '28.11', video: '' },
-    { id: 'w2-p7', cls: 'packer', title: 'Как перетащить дизайн из ИИ в Tilda?', date: '28.11', video: '' },
-    { id: 'w2-p8', cls: 'packer', title: 'Как разместить сайт на домене?', date: '29.11', video: '' },
-    { id: 'w2-skills', cls: 'packer', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '29.11', video: '' },
+    { id: 'w2-p6', cls: 'packer', title: 'Как выгружать прототипы и дизайны из ИИ в Figma и Tilda?', date: '28.11', video: 'https://play.boomstream.net/aDw1iqPv?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:eb35eafef4bf3b177c90255fafc62c7d/FkhvRXJw-a1.jpg' },
+    { id: 'w2-p8', cls: 'packer', title: 'Как разместить сайт на домене?', date: '30.11', video: '' },
+    { id: 'w2-skills', cls: 'packer', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' },
     { id: 'w2-content', cls: 'content', title: 'Как смотреть вторую неделю за контентщика?', main: true, video: 'https://play.boomstream.net/e4I1RSmN?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:f8e14f3ce93f05e8144764cb929732a5/eeIKjakg-a1.jpg' },
     { id: 'w2-cs', cls: 'content', title: 'ИИ сетап контентщика', main: true, date: '25.11', video: 'https://play.boomstream.net/KMCIvXPn?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:22f5e53ed4157baf045f5d788cbdb74d/tHA1Umkt-a1.jpg',
       note: { q: 'Где найти скилл «Контент-план Никольского»?', a: 'Перейди в дашборд персонажа, в раздел «ИИ-скиллы». Скилл уже ждёт тебя там.', act: 'goto-skills', btn: 'Перейти к скиллу' } },
@@ -2223,15 +2222,20 @@ var LESSONS = {
       materials: [{ type: 'file', title: 'Правила письма: инструкция для ИИ, чтобы он писал человечно, без нейроклише', url: 'https://t.me/c/3987431320/148/161' }] },
     { id: 'w2-c4', cls: 'content', title: 'ИИ сетап по каруселям и рилсам', date: '27.11', video: 'https://play.boomstream.net/OVAXJivz?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:1f615836b3bd3363ae4e855452271c2c/VClxF4Hx-a1.jpg',
       note: { q: 'Где найти скиллы по рилсам и каруселям?', a: 'Перейди в дашборд персонажа, в раздел «ИИ-скиллы». Оба скилла уже ждут тебя там.', act: 'goto-skills', btn: 'Перейти к скиллам' } },
-    { id: 'w2-c5', cls: 'content', title: 'ИИ сетап по монтажу рилсов', date: '28.11', video: '' },
-    { id: 'w2-c6', cls: 'content', title: 'ИИ сетап по тредсу', date: '29.11', video: '' },
-    { id: 'w2-skills', cls: 'content', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '29.11', video: '' },
+    { id: 'w2-c5', cls: 'content', title: 'Как монтировать с ИИ?', date: '28.11', video: 'https://play.boomstream.net/qN8IV4Rq?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:bbe7aa1beb3c0159b674bb252adbd3cf/WUXdJAMP-a1.jpg',
+      materials: [{ type: 'prompt', long: true, title: 'Промпт: подготовка компьютера к монтажу с ИИ',
+        before: 'Открой в Claude Code или Codex папку, где будешь монтировать, и вставь промпт целиком. Он проверит и поставит программы, создаст папки для монтажа и запишет правила, по которым ИИ будет монтировать дальше.',
+        text: "Подготовь мой компьютер к монтажу рилсов. Работай по шагам и после каждого шага коротко пиши, что сделал.\n\nШАГ 1. Определи систему: macOS (Intel или Apple Silicon) или Windows.\n\nШАГ 2. Проверь, что уже установлено, и покажи таблицу: программа, есть или нет, версия.\n- FFmpeg и ffprobe\n- Node.js (нужна версия 22 или новее)\n- Git и Git LFS\n- Whisper (команда whisper)\n- на Windows ещё Python 3.10 или новее\n- HyperFrames (npx -y hyperframes --version)\n\nШАГ 3. Установи то, чего не хватает. Если программа есть и подходит по версии, не трогай её.\n\nmacOS:\n- Если нет Homebrew, дай мне команду установки Homebrew с сайта brew.sh, скажи вставить её в приложение «Терминал» и ввести пароль от Mac. Жди, пока я напишу «готово». Потом добавь brew в PATH (brew shellenv в ~/.zprofile).\n- Дальше через brew: ffmpeg, node, git, git-lfs, openai-whisper.\n\nWindows:\n- Через winget с флагами --accept-source-agreements --accept-package-agreements: Gyan.FFmpeg, OpenJS.NodeJS.LTS, Git.Git, Python.Python.3.12.\n- Whisper: python -m pip install -U openai-whisper\n- После winget обнови PATH в текущей сессии или перезапусти её, иначе новые программы не найдутся.\n\nHyperFrames (обе системы):\n- git lfs install\n- npx -y hyperframes skills update (ставит основной набор скиллов HyperFrames для тебя как агента)\n- npx hyperframes doctor. Если doctor пишет, что не хватает браузера для рендера или чего-то ещё, сделай то, что он предлагает.\n\nПравила установки:\n- Если команда просит пароль администратора, не обходи это. Дай мне одну команду, скажи, куда её вставить (Терминал на Mac, PowerShell от имени администратора на Windows), и жди моего «готово».\n- Если установка упала, прочитай ошибку и попробуй другой официальный способ. После двух неудач остановись и объясни простыми словами, что случилось.\n- Ничего не удаляй и не меняй настройки системы сверх установки.\n\nШАГ 4. Повтори проверку из шага 2 и покажи итоговую таблицу.\n\nШАГ 5. В папке, которая сейчас открыта у тебя как рабочая, создай три папки:\n- 1_Исходники\n- 2_Референсы\n- 3_Готовые рилсы\nЕсли рабочая папка оказалась домашней папкой или Рабочим столом, сначала создай там папку «Монтаж рилсов» и три папки положи в неё.\n\nШАГ 6. Запиши правила ниже в файл CLAUDE.md рядом с этими папками (если ты Codex, назови файл AGENTS.md), чтобы в следующих сессиях работать по ним сразу.\n\n# Правила монтажа\n\n## Папки\n- 1_Исходники: мой материал. Видео с телефона, записи экрана, голос, музыка, фото, логотипы. Под каждый ролик отдельная подпапка «ГГГГ-ММ-ДД название». Рабочие файлы ролика (расшифровки, субтитры, проект HyperFrames, черновые рендеры) лежат в подпапке «_работа» внутри папки этого ролика.\n- 2_Референсы: чужие ролики и скриншоты, на которые я хочу ориентироваться по монтажу. Всё, что я присылаю со словами «как здесь» или «референс», кладёшь сюда.\n- 3_Готовые рилсы: только финальные видео. Имя «ГГГГ-ММ-ДД название.mp4», новые версии с _v2, _v3.\n\n## Как раскладывать\n- Если я положил файлы в корень папки или прикрепил их в чат, сам разложи их и напиши, что куда переместил.\n- Если непонятно, исходник это или референс, спроси.\n- Исходники никогда не перезаписывай и не удаляй. Любая обработка сохраняется новым файлом.\n\n## Как монтировать\n- Перед монтажом по референсу разбери его: длина, темп склеек, где и как появляется текст, шрифты, анимации, музыка.\n- Расшифровка речи: Whisper с параметром --language ru. Первая расшифровка скачивает модель, предупреди меня об этом заранее.\n- Обрезка, склейки, звук, сжатие: FFmpeg.\n- Титры, анимированный текст, плашки, графика: HyperFrames.\n- Перед рендером распиши план монтажа списком и жди моего «ок».\n- Финальный файл для Reels: 1080×1920, 9:16, H.264, звук AAC, 30 кадров в секунду.\n\nШАГ 7. Коротко напиши мне: что установлено, где лежат папки и одну фразу-пример, с которой я могу начать первый монтаж." }] },
+    { id: 'w2-c6', cls: 'content', title: 'ИИ сетап по тредсу', date: '30.11', video: '' },
+    { id: 'w2-skills', cls: 'content', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' },
     { id: 'w2-strategist', cls: 'strategist', title: 'Как смотреть вторую неделю за стратега?', main: true, video: 'https://play.boomstream.net/h5buvxSJ?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42777ee4d7d5bc0d9b915b36d82efa03/0w3QmIeJ-a1.jpg' },
     { id: 'w2-s2', cls: 'strategist', title: 'Как у меня выглядит ведение комплексных проектов за 300к+/мес.?', main: true, date: '25.11', video: 'https://play.boomstream.net/Lck3RjIG?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:678addc009a38968b31cadb63b120fa6/pqvhz81V-a5.jpg' },
     { id: 'w2-s3', cls: 'strategist', title: 'Как я формирую план проекта, и какую услугу я там буду оказывать?', main: true, date: '27.11', video: 'https://play.boomstream.net/tWFRXlLt?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:330a1e0316d3b6521a282c4ecb31f723/TAafGbV8-a1.jpg' },
-    { id: 'w2-s4', cls: 'strategist', title: 'Как я собираю команду под проект? А что делаю сам?', main: true, date: '28.11', video: '' },
-    { id: 'w2-s5', cls: 'strategist', title: 'Как я выявляю рутинные процессы, которые надо делегировать ИИ?', date: '28.11', video: '' },
-    { id: 'w2-skills', cls: 'strategist', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '29.11', video: '' }
+    { id: 'w2-s4', cls: 'strategist', title: 'Как я собираю и организовываю команду? И старт проекта', main: true, date: '28.11', video: 'https://play.boomstream.net/ffs9M9vw?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42d58535132373f6cdf94c114d4c8cc4/gorh0TWD-a1.jpg',
+      materials: [{ type: 'gdoc', title: 'Шаблон рекламного отчёта в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/12lO-fO8JYWCRtg8LJAYkB7yyCmfgvHvXYakqCcwGq4w/copy' },
+        { type: 'gdoc', title: 'Шаблон задачника в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/1lbghkzjqs5oIGwkRUM07r3_5Y6R9p7PIwSZQlruRBQE/copy' }] },
+    { id: 'w2-s5', cls: 'strategist', title: 'Как я выявляю рутинные процессы, которые надо делегировать ИИ?', date: '30.11', video: '' },
+    { id: 'w2-skills', cls: 'strategist', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' }
   ],
   q3: [], q4: []
 };
@@ -2415,7 +2419,8 @@ function materialHtml(m) {
       '<span class="ug-mat-t">' + esc(m.title) + '</span>' +
       '<button class="ug-btn is-ghost is-small" data-act="copy-prompt" data-p="' + pi + '">' + ico('doc') + 'Скопировать</button></div>' +
       (m.before ? '<div class="ug-mat-note">' + esc(m.before) + '</div>' : '') +
-      '<div class="ug-prompt">' + esc(m.text) + '</div></div>';
+      '<div class="ug-prompt' + (m.long ? ' is-long' : '') + '">' + esc(m.text) + '</div>' +
+      (m.long ? '<button type="button" class="ug-prompt-more" data-act="prompt-more">Показать целиком</button>' : '') + '</div>';
   }
   var url = m.url || '';
   if (m.type === 'gdoc' && url) url = url.replace(/\/(edit|view)[^/]*$/, '/copy');
@@ -2918,6 +2923,11 @@ var ACTIONS = {
   'auto-open': function () { var keep = S.afterClose; S.afterClose = null; autoPicker(); S.afterClose = keep; },
   'auto-try': function (el) { autoTry(el.getAttribute('data-id')); },
   'auto-pick': function () { autoPick(); },
+  'prompt-more': function (el) {
+    var box = el.previousElementSibling; if (!box) return;
+    var open = box.classList.toggle('is-open');
+    el.textContent = open ? 'Свернуть' : 'Показать целиком';
+  },
   'copy-prompt': function (el) { var t = PROMPTS[+el.getAttribute('data-p')]; if (t) copy(t, 'Промпт скопирован'); },
   'goto-skills': function () {
     closeModal();
