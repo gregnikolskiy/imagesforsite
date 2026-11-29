@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611290211',
+  BUILD: '202611290247',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -1876,7 +1876,7 @@ function celebrateNew(seen) {
   fresh = fresh.filter(function (id) { return AUTO_IDS.indexOf(id) < 0; });
   if (!fresh.length) return false;
   var q = questView(QUESTS.filter(function (x) { return x.id === fresh[fresh.length - 1]; })[0]);
-  if (q.lvl && pendingEvolution()) return true;
+  if (q.lvl && pendingEvolution(seen)) return true;
   modal(burst() +
     '<div class="ug-kicker">// квест засчитан</div>' +
     '<div class="ug-levelup">' + (q.lvl ? 'LEVEL ' + level() : 'БОСС ПОВЕРЖЕН') + '</div>' +
@@ -1969,13 +1969,20 @@ function lookTier(lvl) {
 }
 // прокачку облика игрок должен увидеть один раз: отметка ach:evo-10 в списке «показано».
 // Если квест засчитали, пока у игрока была открыта старая версия кабинета, анимация покажется при следующем входе.
-function pendingEvolution() {
-  var tier = lookTier(level());
-  if (!tier || seenIds().indexOf('ach:evo-' + tier) >= 0) return false;
-  var g = genKey(), k = clsKey(), oldImg = levelImage(g, k, tier - 1), newImg = levelImage(g, k, tier);
-  if (!oldImg || !newImg || oldImg === newImg) return false;
-  var q = QUESTS.filter(function (x) { return x.lvl === tier; })[0], was = PROLOGUE_LVL;
+// seenBefore — что игрок видел до этого входа. Если за раз засчитали две недели (5 → 20),
+// анимация идёт от облика, который у игрока реально был, а не от промежуточного, которого он не видел.
+function pendingEvolution(seenBefore) {
+  var tier = lookTier(level()), seen = seenIds();
+  if (!tier || seen.indexOf('ach:evo-' + tier) >= 0) return false;
+  var was = PROLOGUE_LVL;
   QUESTS.forEach(function (x) { if (x.lvl && x.lvl < tier && x.lvl > was) was = x.lvl; });
+  if (seenBefore) was = Math.min(was, levelOf(seenBefore));
+  var g = genKey(), k = clsKey(), oldImg = levelImage(g, k, was), newImg = levelImage(g, k, tier);
+  if (!oldImg || !newImg || oldImg === newImg) return false;
+  // промежуточные прокачки игрок пропустил, отмечаем их показанными вместе с этой
+  var skipped = Object.keys(CONFIG.LEVEL_IMAGES || {}).map(Number).filter(function (at) { return at > 1 && at < tier && seen.indexOf('ach:evo-' + at) < 0; });
+  if (skipped.length && !DEMO_EVO) markSeen(seen.concat(skipped.map(function (at) { return 'ach:evo-' + at; })));
+  var q = QUESTS.filter(function (x) { return x.lvl === tier; })[0];
   evolution(q ? questView(q) : { title: 'Новый уровень' }, was, tier, oldImg, newImg);
   return true;
 }
