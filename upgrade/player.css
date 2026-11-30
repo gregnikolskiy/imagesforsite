@@ -1184,3 +1184,24 @@
 #ug-root .ug-prompt.is-long.is-open::after{display:none}
 #ug-root .ug-prompt-more{margin-top:8px;padding:0;background:none;border:0;color:var(--acc);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 #ug-root .ug-prompt-more:hover{text-decoration:underline}
+/* ---------- текстовый урок ---------- */
+#ug-root .ug-article{margin-top:18px;font-size:15px;line-height:1.65;color:#d9dcea}
+#ug-root .ug-article p{margin:0 0 12px}
+#ug-root .ug-article h3{margin:28px 0 12px;font-family:var(--f-head);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+#ug-root .ug-article h4{margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--line2);font-family:var(--f-head);font-size:16px;font-weight:700;color:var(--acc)}
+#ug-root .ug-article ol,#ug-root .ug-article ul{margin:0 0 14px;padding-left:22px}
+#ug-root .ug-article li{margin:0 0 7px;padding-left:4px}
+#ug-root .ug-article li::marker{color:var(--acc);font-family:var(--f-mono);font-size:13px}
+#ug-root .ug-article b{color:#fff}
+#ug-root .ug-article a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+#ug-root .ug-article code{padding:1px 6px;background:rgba(255,255,255,.07);font-family:var(--f-mono);font-size:13px;color:#fff;white-space:nowrap}
+#ug-root .ug-article pre{margin:0 0 14px;padding:12px 14px;border-left:2px solid var(--acc);background:rgba(255,255,255,.04);font-family:var(--f-mono);font-size:14px;line-height:1.7;color:#fff;user-select:text;white-space:pre}
+#ug-root .ug-tbl{margin:0 0 14px;overflow-x:auto}
+#ug-root .ug-article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+#ug-root .ug-article th{padding:9px 12px;text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line2)}
+#ug-root .ug-article td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line2)}
+#ug-root .ug-article td:first-child{width:38%;color:#fff}
+#ug-root .ug-art-end{display:flex;align-items:center;gap:8px;min-height:22px;margin-top:6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+#ug-root .ug-art-end svg{width:16px;height:16px}
+#ug-root .ug-lchip.is-text{color:var(--acc);border:1px solid var(--acc);background:rgba(255,255,255,.03)}
+@media (max-width:700px){#ug-root .ug-article{font-size:14px}#ug-root .ug-article td:first-child{width:auto}#ug-root .ug-article table{min-width:460px}}
