@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611291432',
+  BUILD: '202611301000',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -2203,7 +2203,7 @@ var LESSONS = {
     { id: 'w2-packer', cls: 'packer', title: 'Как смотреть вторую неделю за упаковщика?', main: true, video: 'https://play.boomstream.net/TR9EdKVf?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:9e496acfcb3df6ea005308d46a5c289d/bTIJqcBg-a1.jpg' },
     { id: 'w2-p2', cls: 'packer', title: 'ИИ сетап упаковщика', main: true, date: '25.11', video: 'https://play.boomstream.net/nkEukmyr?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:0fab021eae54993f1ef8aacf32126d00/XoaGXvU6-a3.jpg',
       note: { q: 'Где найти скилл «Прототипы Никольского»?', a: 'Перейди в дашборд персонажа, в раздел «ИИ-скиллы». Скилл уже ждёт тебя там.', act: 'goto-skills', btn: 'Перейти к скиллу' } },
-    { id: 'w2-p5', cls: 'packer', title: 'Как дизайнить с ИИ?', main: true, date: '27.11', video: 'https://play.boomstream.net/qmP45J8d?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:50603ff7ed09a976d91a6b0613d8fddb/RfAmjyrs-a1.jpg',
+    { id: 'w2-p5', cls: 'packer', title: 'Как дизайнить с ИИ?', main: true, date: '27.11', video: 'https://play.boomstream.net/F1mTMIHT?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:50603ff7ed09a976d91a6b0613d8fddb/RfAmjyrs-a1.jpg',
       materials: [{ type: 'prompt', title: 'Промпт: фотореалистичное изображение вместо серого прямоугольника',
         before: 'Отправь в ChatGPT скриншот слайда или экрана из прототипа и вставь этот текст:',
         text: 'Сгенерируй мне фотореалистичное изображение, которое встанет на место серого прямоугольника с этого скриншота. Я сам его вставлю в этот слайд, отдай мне только само изображение. Учти контекст слайда и соотношение сторон изображения.' }] },
@@ -2220,7 +2220,7 @@ var LESSONS = {
       warn: { q: 'Урок записан на примере Telegram-канала', a: 'По этой же логике делаются контент-планы для Instagram и Threads. Даже если ты не ведёшь Telegram-канал, обязательно посмотри урок: схема работает для любой соцсети.' } },
     { id: 'w2-c2', cls: 'content', title: 'Как писать качественные посты с ИИ?', main: true, workshop: true, date: '25.11', video: 'https://play.boomstream.net/KfDTTfkv?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:bbba6359eba6db5bd4cfff6af7b6a2f6/488q0nST-a3.jpg',
       materials: [{ type: 'file', title: 'Правила письма: инструкция для ИИ, чтобы он писал человечно, без нейроклише', url: 'https://t.me/c/3987431320/148/161' }] },
-    { id: 'w2-c4', cls: 'content', title: 'ИИ сетап по каруселям и рилсам', date: '27.11', video: 'https://play.boomstream.net/OVAXJivz?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:1f615836b3bd3363ae4e855452271c2c/VClxF4Hx-a1.jpg',
+    { id: 'w2-c4', cls: 'content', title: 'ИИ сетап по каруселям и рилсам', date: '27.11', video: 'https://play.boomstream.net/7IqYL6Rq?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:1f615836b3bd3363ae4e855452271c2c/VClxF4Hx-a1.jpg',
       note: { q: 'Где найти скиллы по рилсам и каруселям?', a: 'Перейди в дашборд персонажа, в раздел «ИИ-скиллы». Оба скилла уже ждут тебя там.', act: 'goto-skills', btn: 'Перейти к скиллам' } },
     { id: 'w2-c5', cls: 'content', title: 'Как монтировать с ИИ?', date: '28.11', video: 'https://play.boomstream.net/qN8IV4Rq?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:bbe7aa1beb3c0159b674bb252adbd3cf/WUXdJAMP-a1.jpg',
       materials: [{ type: 'prompt', long: true, title: 'Промпт: подготовка компьютера к монтажу с ИИ',
@@ -2230,7 +2230,7 @@ var LESSONS = {
     { id: 'w2-skills', cls: 'content', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' },
     { id: 'w2-strategist', cls: 'strategist', title: 'Как смотреть вторую неделю за стратега?', main: true, video: 'https://play.boomstream.net/h5buvxSJ?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42777ee4d7d5bc0d9b915b36d82efa03/0w3QmIeJ-a1.jpg' },
     { id: 'w2-s2', cls: 'strategist', title: 'Как у меня выглядит ведение комплексных проектов за 300к+/мес.?', main: true, date: '25.11', video: 'https://play.boomstream.net/Lck3RjIG?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:678addc009a38968b31cadb63b120fa6/pqvhz81V-a5.jpg' },
-    { id: 'w2-s3', cls: 'strategist', title: 'Как я формирую план проекта, и какую услугу я там буду оказывать?', main: true, date: '27.11', video: 'https://play.boomstream.net/tWFRXlLt?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:330a1e0316d3b6521a282c4ecb31f723/TAafGbV8-a1.jpg' },
+    { id: 'w2-s3', cls: 'strategist', title: 'Как я формирую план проекта, и какую услугу я там буду оказывать?', main: true, date: '27.11', video: 'https://play.boomstream.net/2mHDRd1g?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:330a1e0316d3b6521a282c4ecb31f723/TAafGbV8-a1.jpg' },
     { id: 'w2-s4', cls: 'strategist', title: 'Как я собираю и организовываю команду? И старт проекта', main: true, date: '28.11', video: 'https://play.boomstream.net/ffs9M9vw?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42d58535132373f6cdf94c114d4c8cc4/gorh0TWD-a1.jpg',
       materials: [{ type: 'gdoc', title: 'Шаблон рекламного отчёта в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/12lO-fO8JYWCRtg8LJAYkB7yyCmfgvHvXYakqCcwGq4w/copy' },
         { type: 'gdoc', title: 'Шаблон задачника в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/1lbghkzjqs5oIGwkRUM07r3_5Y6R9p7PIwSZQlruRBQE/copy' }] },
