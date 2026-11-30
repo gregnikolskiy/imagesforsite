@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202611301000',
+  BUILD: '202611301229',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -2210,8 +2210,8 @@ var LESSONS = {
     { id: 'w2-p3', cls: 'packer', title: 'Как я пишу продающие смыслы на сайты и презентации?', workshop: true, date: '25.11', video: 'https://play.boomstream.net/hjjxqrka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:e94c045c0cbbabb91e811a0abc9ad718/bcwSsy3z-a7.jpg' },
     { id: 'w2-p4', cls: 'packer', title: 'Разборы смыслов на реальных сайтах, практика', workshop: true, date: '25.11', video: 'https://play.boomstream.net/WsrvDpHT?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:91571533ba8e0f5431a803c329df2f2e/wQxNh18L-a1.jpg' },
     { id: 'w2-p6', cls: 'packer', title: 'Как выгружать прототипы и дизайны из ИИ в Figma и Tilda?', date: '28.11', video: 'https://play.boomstream.net/aDw1iqPv?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:eb35eafef4bf3b177c90255fafc62c7d/FkhvRXJw-a1.jpg' },
-    { id: 'w2-p8', cls: 'packer', title: 'Как разместить сайт на домене?', date: '30.11', video: '' },
-    { id: 'w2-skills', cls: 'packer', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' },
+    { id: 'w2-p8', cls: 'packer', title: 'Как разместить сайт от нейросети на хостинге, а не на Тильде?', date: '30.11', video: '', article: "<p>Сайт от нейросети проще всего разместить на российском хостинге Timeweb. Тариф стоит 729 ₽ в месяц, первые 10 дней бесплатно.</p><p>Перед началом попроси нейросеть отдать сайт одним файлом <code>index.html</code>. Если в нём есть свои картинки, держи их в папке рядом с этим файлом и не переименовывай.</p><h3>Пошагово</h3><h4>Шаг 1. Регистрация и тариф</h4><ol><li>Зайди на <a href=\"https://timeweb.com/ru/services/hosting/\" target=\"_blank\" rel=\"noopener\">timeweb.com</a>, открой «Хостинг» → «Виртуальный хостинг».</li><li>Выбери тариф <b>Optimo</b> (729 ₽ в месяц, до 15 сайтов) и нажми кнопку заказа. Над тарифами переключи период на «За месяц», потому что сразу сайт показывает цены со скидкой за оплату на год. На этапе заказа Timeweb предложит пакеты дополнительных преимуществ в придачу к тарифу: откажись от всех и сними все галочки. Лендингу они не нужны, а счёт увеличат.</li><li>Заполни регистрацию: почта, телефон. Логин и пароль от панели придут на почту.</li><li>Первые 10 дней хостинг работает бесплатно. Домен .ru или .рф в подарок дают только при оплате за год, при помесячной оплате домен придётся купить отдельно.</li></ol><h4>Шаг 2. Создай сайт в панели</h4><ol><li>Войди в панель управления и открой раздел «Сайты».</li><li>Создай новый сайт. Имя папки пиши латиницей, можно цифры, дефис, точку и подчёркивание.</li><li>У сайта появится технический адрес Timeweb. По нему можно проверить, как всё выглядит, ещё до подключения домена.</li></ol><h4>Шаг 3. Загрузи файлы</h4><ol><li>Открой «Файловый менеджер» и зайди в папку своего сайта, а в ней в <code>public_html</code>.</li><li>Там лежит заглушка Timeweb, удали её.</li><li>Перетащи в <code>public_html</code> файл <code>index.html</code> и папку с картинками, если она есть. Можно загрузить zip-архив и распаковать его там же.</li><li>Файл <code>index.html</code> должен лежать прямо в <code>public_html</code>, а не во вложенной папке. Иначе вместо сайта откроется список файлов или ошибка.</li></ol><h4>Шаг 4. Домен</h4><p>Выбери свой случай и сделай только его.</p><p><b>А. Домена пока нет, покупаешь в Timeweb</b></p><ol><li>В панели открой «Домены и SSL» → «Купить домен».</li><li>Введи желаемое имя и выбери свободный вариант.</li><li>Под доменом нажми ссылку «к основному сайту» и выбери сайт из шага 2.</li><li>Заполни данные администратора домена, нажми «Зарегистрировать» и оплати.</li><li>DNS настроятся сами. Сайт начнёт открываться через 3–24 часа.</li></ol><p><b>Б. Домен куплен в другом месте (<a href=\"https://reg.ru\" target=\"_blank\" rel=\"noopener\">reg.ru</a>, <a href=\"https://nic.ru\" target=\"_blank\" rel=\"noopener\">nic.ru</a> и т. п.)</b></p><p>Сначала добавь домен в Timeweb:</p><ol><li>«Домены и SSL» → «Добавить домен».</li><li>Впиши имя домена, нажми «к основному сайту», выбери сайт и сохрани.</li></ol><p>Потом у регистратора, где покупал домен, замени NS-серверы на четыре сервера Timeweb:</p><pre>ns1.timeweb.ru\nns2.timeweb.ru\nns3.timeweb.org\nns4.timeweb.org</pre><p>На <a href=\"https://reg.ru\" target=\"_blank\" rel=\"noopener\">reg.ru</a> это делается так: «Мои домены» → нужный домен → «ДНС-серверы» → стереть старые и вписать эти четыре. У других регистраторов пункт называется похоже: «DNS-серверы» или «NS-серверы». Обновление занимает до 24 часов, в это время домен может не открываться.</p><p>Если на домене уже настроена почта или другие записи и трогать их не хочется, NS можно не менять. Вместо этого у регистратора поменяй A-запись на IP-адрес из блока «Доступ по FTP» на главной странице панели Timeweb. Такая смена занимает от 15 минут до 3 часов.</p><p>Если к этому домену сейчас подключён другой сайт (например, на Тильде), после смены NS или A-записи он перестанет открываться.</p><p><b>В. Домен уже есть в Timeweb</b></p><p>Открой «Сайты», нажми значок глобуса в строке сайта и нажми «Привязать» рядом с доменом.</p><h4>Шаг 5. SSL и проверка</h4><p>Без SSL браузер пишет «Не защищено», поэтому включай его сразу, как только домен начал открываться.</p><ol><li>«Домены и SSL» → «SSL-сертификаты» → закажи бесплатный сертификат Let's Encrypt и укажи свой домен.</li><li>Дождись выпуска сертификата.</li><li>«Сайты» → твой сайт → «Настройки сайта» → включи перенаправление на HTTPS.</li><li>Открой <code>https://твойдомен.ру</code> в режиме инкогнито и с телефона через мобильный интернет. У адреса должен быть значок замка.</li></ol><p>Копию папки с сайтом храни у себя на компьютере или в облаке. Если с хостингом что-то случится, ты загрузишь её в другое место за 15 минут.</p><h3>Если что-то не работает</h3><div class=\"ug-tbl\"><table><thead><tr><th>Что видишь</th><th>Что сделать</th></tr></thead><tbody><tr><td>Домен не открывается вообще</td><td>NS ещё обновляются, это до 24 часов. Чей сейчас домен, можно проверить на <a href=\"https://whatsmydns.net\" target=\"_blank\" rel=\"noopener\">whatsmydns.net</a></td></tr><tr><td>Открывается заглушка или парковочная страница</td><td>Домен не привязан к сайту. «Сайты» → глобус → отвяжи и привяжи заново</td></tr><tr><td>Открывается список файлов или ошибка</td><td><code>index.html</code> лежит во вложенной папке. Перенеси его прямо в <code>public_html</code></td></tr><tr><td>Нет картинок</td><td>Не загружена или переименована папка с картинками. Структура папок должна совпадать с тем, что у тебя на компьютере</td></tr><tr><td>Браузер пишет «Не защищено»</td><td>Не выпущен SSL или не включено перенаправление на HTTPS, см. шаг 5</td></tr></tbody></table></div>" },
+    { id: 'w2-skills', cls: 'packer', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: 'https://play.boomstream.net/M9kJM1Ka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:daf763ab588333bab0c1e99f57882699/3xO2HWWw-a1.jpg' },
     { id: 'w2-content', cls: 'content', title: 'Как смотреть вторую неделю за контентщика?', main: true, video: 'https://play.boomstream.net/e4I1RSmN?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:f8e14f3ce93f05e8144764cb929732a5/eeIKjakg-a1.jpg' },
     { id: 'w2-cs', cls: 'content', title: 'ИИ сетап контентщика', main: true, date: '25.11', video: 'https://play.boomstream.net/KMCIvXPn?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:22f5e53ed4157baf045f5d788cbdb74d/tHA1Umkt-a1.jpg',
       note: { q: 'Где найти скилл «Контент-план Никольского»?', a: 'Перейди в дашборд персонажа, в раздел «ИИ-скиллы». Скилл уже ждёт тебя там.', act: 'goto-skills', btn: 'Перейти к скиллу' } },
@@ -2226,16 +2226,15 @@ var LESSONS = {
       materials: [{ type: 'prompt', long: true, title: 'Промпт: подготовка компьютера к монтажу с ИИ',
         before: 'Открой в Claude Code или Codex папку, где будешь монтировать, и вставь промпт целиком. Он проверит и поставит программы, создаст папки для монтажа и запишет правила, по которым ИИ будет монтировать дальше.',
         text: "Подготовь мой компьютер к монтажу рилсов. Работай по шагам и после каждого шага коротко пиши, что сделал.\n\nШАГ 1. Определи систему: macOS (Intel или Apple Silicon) или Windows.\n\nШАГ 2. Проверь, что уже установлено, и покажи таблицу: программа, есть или нет, версия.\n- FFmpeg и ffprobe\n- Node.js (нужна версия 22 или новее)\n- Git и Git LFS\n- Whisper (команда whisper)\n- на Windows ещё Python 3.10 или новее\n- HyperFrames (npx -y hyperframes --version)\n\nШАГ 3. Установи то, чего не хватает. Если программа есть и подходит по версии, не трогай её.\n\nmacOS:\n- Если нет Homebrew, дай мне команду установки Homebrew с сайта brew.sh, скажи вставить её в приложение «Терминал» и ввести пароль от Mac. Жди, пока я напишу «готово». Потом добавь brew в PATH (brew shellenv в ~/.zprofile).\n- Дальше через brew: ffmpeg, node, git, git-lfs, openai-whisper.\n\nWindows:\n- Через winget с флагами --accept-source-agreements --accept-package-agreements: Gyan.FFmpeg, OpenJS.NodeJS.LTS, Git.Git, Python.Python.3.12.\n- Whisper: python -m pip install -U openai-whisper\n- После winget обнови PATH в текущей сессии или перезапусти её, иначе новые программы не найдутся.\n\nHyperFrames (обе системы):\n- git lfs install\n- npx -y hyperframes skills update (ставит основной набор скиллов HyperFrames для тебя как агента)\n- npx hyperframes doctor. Если doctor пишет, что не хватает браузера для рендера или чего-то ещё, сделай то, что он предлагает.\n\nПравила установки:\n- Если команда просит пароль администратора, не обходи это. Дай мне одну команду, скажи, куда её вставить (Терминал на Mac, PowerShell от имени администратора на Windows), и жди моего «готово».\n- Если установка упала, прочитай ошибку и попробуй другой официальный способ. После двух неудач остановись и объясни простыми словами, что случилось.\n- Ничего не удаляй и не меняй настройки системы сверх установки.\n\nШАГ 4. Повтори проверку из шага 2 и покажи итоговую таблицу.\n\nШАГ 5. В папке, которая сейчас открыта у тебя как рабочая, создай три папки:\n- 1_Исходники\n- 2_Референсы\n- 3_Готовые рилсы\nЕсли рабочая папка оказалась домашней папкой или Рабочим столом, сначала создай там папку «Монтаж рилсов» и три папки положи в неё.\n\nШАГ 6. Запиши правила ниже в файл CLAUDE.md рядом с этими папками (если ты Codex, назови файл AGENTS.md), чтобы в следующих сессиях работать по ним сразу.\n\n# Правила монтажа\n\n## Папки\n- 1_Исходники: мой материал. Видео с телефона, записи экрана, голос, музыка, фото, логотипы. Под каждый ролик отдельная подпапка «ГГГГ-ММ-ДД название». Рабочие файлы ролика (расшифровки, субтитры, проект HyperFrames, черновые рендеры) лежат в подпапке «_работа» внутри папки этого ролика.\n- 2_Референсы: чужие ролики и скриншоты, на которые я хочу ориентироваться по монтажу. Всё, что я присылаю со словами «как здесь» или «референс», кладёшь сюда.\n- 3_Готовые рилсы: только финальные видео. Имя «ГГГГ-ММ-ДД название.mp4», новые версии с _v2, _v3.\n\n## Как раскладывать\n- Если я положил файлы в корень папки или прикрепил их в чат, сам разложи их и напиши, что куда переместил.\n- Если непонятно, исходник это или референс, спроси.\n- Исходники никогда не перезаписывай и не удаляй. Любая обработка сохраняется новым файлом.\n\n## Как монтировать\n- Перед монтажом по референсу разбери его: длина, темп склеек, где и как появляется текст, шрифты, анимации, музыка.\n- Расшифровка речи: Whisper с параметром --language ru. Первая расшифровка скачивает модель, предупреди меня об этом заранее.\n- Обрезка, склейки, звук, сжатие: FFmpeg.\n- Титры, анимированный текст, плашки, графика: HyperFrames.\n- Перед рендером распиши план монтажа списком и жди моего «ок».\n- Финальный файл для Reels: 1080×1920, 9:16, H.264, звук AAC, 30 кадров в секунду.\n\nШАГ 7. Коротко напиши мне: что установлено, где лежат папки и одну фразу-пример, с которой я могу начать первый монтаж." }] },
-    { id: 'w2-c6', cls: 'content', title: 'ИИ сетап по тредсу', date: '30.11', video: '' },
-    { id: 'w2-skills', cls: 'content', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' },
+    { id: 'w2-c6', cls: 'content', title: 'ИИ сетап по тредсу', date: '01.12', video: '' },
+    { id: 'w2-skills', cls: 'content', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: 'https://play.boomstream.net/M9kJM1Ka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:daf763ab588333bab0c1e99f57882699/3xO2HWWw-a1.jpg' },
     { id: 'w2-strategist', cls: 'strategist', title: 'Как смотреть вторую неделю за стратега?', main: true, video: 'https://play.boomstream.net/h5buvxSJ?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42777ee4d7d5bc0d9b915b36d82efa03/0w3QmIeJ-a1.jpg' },
     { id: 'w2-s2', cls: 'strategist', title: 'Как у меня выглядит ведение комплексных проектов за 300к+/мес.?', main: true, date: '25.11', video: 'https://play.boomstream.net/Lck3RjIG?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:678addc009a38968b31cadb63b120fa6/pqvhz81V-a5.jpg' },
     { id: 'w2-s3', cls: 'strategist', title: 'Как я формирую план проекта, и какую услугу я там буду оказывать?', main: true, date: '27.11', video: 'https://play.boomstream.net/2mHDRd1g?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:330a1e0316d3b6521a282c4ecb31f723/TAafGbV8-a1.jpg' },
     { id: 'w2-s4', cls: 'strategist', title: 'Как я собираю и организовываю команду? И старт проекта', main: true, date: '28.11', video: 'https://play.boomstream.net/ffs9M9vw?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:42d58535132373f6cdf94c114d4c8cc4/gorh0TWD-a1.jpg',
       materials: [{ type: 'gdoc', title: 'Шаблон рекламного отчёта в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/12lO-fO8JYWCRtg8LJAYkB7yyCmfgvHvXYakqCcwGq4w/copy' },
         { type: 'gdoc', title: 'Шаблон задачника в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/1lbghkzjqs5oIGwkRUM07r3_5Y6R9p7PIwSZQlruRBQE/copy' }] },
-    { id: 'w2-s5', cls: 'strategist', title: 'Как я выявляю рутинные процессы, которые надо делегировать ИИ?', date: '30.11', video: '' },
-    { id: 'w2-skills', cls: 'strategist', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: '' }
+    { id: 'w2-skills', cls: 'strategist', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: 'https://play.boomstream.net/M9kJM1Ka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:daf763ab588333bab0c1e99f57882699/3xO2HWWw-a1.jpg' }
   ],
   q3: [], q4: []
 };
@@ -2270,6 +2269,7 @@ var WEEKS = ['q1', 'q2', 'q3', 'q4'];
 function weekOpen(w) { return !!(S.settings[w] && S.settings[w].open); }
 // уроки первой недели открываются по первым квестам, без галочки в «Настройках»; недели 2–4 по галочке
 function lessonsWeekOpen(w) { return w === 'q1' || weekOpen(w); }
+function lessonReady(l) { return !!(l.video || l.article); }
 function watched(id) { return ((S.player && S.player.lessons) || []).indexOf(id) >= 0; }
 function lessonById(id) {
   var r = null;
@@ -2321,9 +2321,9 @@ function lessonsInner() {
   else {
     // ближайший непросмотренный урок по порядку крупнее остальных: с него и начинать
     var next = -1;
-    list.forEach(function (l, i) { if (next < 0 && l.video && !watched(l.id)) next = i; });
+    list.forEach(function (l, i) { if (next < 0 && lessonReady(l) && !watched(l.id)) next = i; });
     body = list.map(function (l, i) {
-      var seen = watched(l.id), ready = !!l.video, isNext = i === next;
+      var seen = watched(l.id), ready = lessonReady(l), isNext = i === next;
       var meta = [];
       var nf = (l.materials || []).filter(function (m) { return m.type === 'file'; }).length;
       var np = (l.materials || []).filter(function (m) { return m.type === 'prompt'; }).length, nt = (l.materials || []).length - nf - np;
@@ -2332,6 +2332,7 @@ function lessonsInner() {
       if (nt) meta.push(ico('clip') + (nt > 1 ? nt + ' шаблона' : 'шаблон'));
       var chips = '';
       if (!ready) chips += '<span class="ug-lchip is-date">' + ico('clock') + (l.date ? 'выйдет ' + esc(l.date) : 'видео скоро') + '</span>';
+      if (l.article) chips += '<span class="ug-lchip is-text">' + ico('doc') + 'текстовый урок</span>';
       if (l.workshop) chips += '<span class="ug-lchip is-ws">из воркшопа</span>';
       return '<div class="ug-lrow' + (seen ? ' is-seen' : '') + (isNext ? ' is-next' : '') + (ready ? '' : ' is-soon') + '"' + (ready ? ' data-act="lesson" data-l="' + l.id + '"' : '') + '>' +
         lessonThumb(l, i) +
@@ -2364,7 +2365,7 @@ function lessonThumb(l, i) {
   var img = coverUrl(l), ok = coverOk[img] === true;
   return '<div class="ug-lthumb' + (ok ? ' has-img' : '') + '" data-cover="' + esc(img) + '"' + (ok ? ' style="background-image:url(\'' + esc(img) + '\')"' : '') + '>' +
     '<span class="ug-lnum">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
-    '<span class="ug-lico">' + ico(!l.video ? 'lock' : watched(l.id) ? 'check' : 'play') + '</span>' +
+    '<span class="ug-lico">' + ico(!lessonReady(l) ? 'lock' : watched(l.id) ? 'check' : l.article ? 'doc' : 'play') + '</span>' +
     (l.dur ? '<span class="ug-ldur">' + esc(l.dur) + '</span>' : '') + '</div>';
 }
 function rerenderLessons() { var el = root.querySelector('#ug-lessons'); if (el) el.innerHTML = lessonsInner(); hydrateThumbs(); }
@@ -2442,7 +2443,8 @@ function openLesson(id) {
   modal('<div class="ug-kicker">// неделя ' + week + ' · урок ' + f.n + (lessonMain(l) ? ' · главный' : '') + '</div>' +
     '<h2 class="ug-h2">' + esc(l.title) + '</h2>' +
     (l.warn ? '<div class="ug-lnote is-warn">' + ico('chip') + '<div><b>' + esc(l.warn.q) + '</b><span>' + esc(l.warn.a) + '</span></div></div>' : '') +
-    (l.video
+    (l.article ? '<div class="ug-article">' + l.article + '</div><div class="ug-art-end" id="ug-art-end">' + (watched(id) ? ico('check') + 'Урок прочитан' : '') + '</div>'
+      : l.video
       ? '<div class="ug-player"><div id="ug-kplayer"></div></div><div class="ug-lwatch" id="ug-lwatch">' + watchState(id) + '</div>'
       : '<div class="ug-player is-empty"><div class="ug-player-soon">' + ico('hourglass') + '<span>Видео появится здесь совсем скоро</span></div></div>') +
     (l.note ? '<div class="ug-lnote">' + ico('chip') + '<div><b>' + esc(l.note.q) + '</b><span>' + esc(l.note.a) + '</span>' +
@@ -2450,6 +2452,7 @@ function openLesson(id) {
       (l.note.url ? '<div style="margin-top:12px"><a class="ug-btn is-small" href="' + esc(l.note.url) + '" target="_blank" rel="noopener">' + esc(l.note.btn) + '</a></div>' : '') + '</div></div>' : '') +
     ((l.materials || []).length ? '<div class="ug-mats"><div class="ug-panel-t">Материалы к уроку</div>' + l.materials.map(materialHtml).join('') + '</div>' : ''),
     l.cls && CLASSES[l.cls] ? CLASSES[l.cls].color : null, 'ug-lesson');
+  if (l.article) { articleRead(id); return; }
   if (!l.video) return;
   music.hold(true);
   S.afterClose = function () { music.hold(false); if (S.kplayer) { try { S.kplayer.destroy(); } catch (e) {} S.kplayer = null; } };
@@ -2482,6 +2485,25 @@ function openLesson(id) {
       pl.on(pl.Events.Ended, function () { markWatched(id); });
     });
   }).catch(fallback);
+}
+// текстовый урок засчитывается прочитанным, когда ученик долистал до конца
+function articleRead(id) {
+  var end = root.querySelector('#ug-art-end'); if (!end || watched(id)) return;
+  var box = end.closest('.ug-dialog'), t0 = Date.now(), timer = 0;
+  var done = function () {
+    if (watched(id) || !end.isConnected) return;
+    if (box) box.removeEventListener('scroll', check);
+    markWatched(id); end.innerHTML = ico('check') + 'Урок прочитан';
+  };
+  // долистал почти до низа окна: засчитываем, но не раньше чем через 4 секунды после открытия
+  var check = function () {
+    if (!box) return;
+    if (box.scrollTop + box.clientHeight < box.scrollHeight - 60) return;
+    var wait = 4000 - (Date.now() - t0);
+    if (wait <= 0) done(); else { clearTimeout(timer); timer = setTimeout(check, wait); }
+  };
+  if (box) box.addEventListener('scroll', check, { passive: true });
+  setTimeout(check, 4000);
 }
 // Boomstream: свой экран с кнопкой play поверх плеера, их кнопку ученик не видит.
 // Плеер управляется через postMessage: мы шлём play, он отвечает событиями play / pause / stop / time.
