@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612010525',
+  BUILD: '202612020343',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -22,7 +22,7 @@ var CONFIG = {
   // Фоны: город (вход и загрузка), деревня (лор), родная планета персонажа (окно «История персонажа»)
   CITY_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/city.jpg',
   // картинки глав: паром и новая локация
-  CHAPTER_IMAGES: { 2: { ferry: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-ferry.jpg', hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-hall.jpg' } },
+  CHAPTER_IMAGES: { 2: { ferry: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-ferry.jpg', hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-hall.jpg' }, 3: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch3-hall.jpg' } },
   VILLAGE_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/village.jpg',
   ORIGIN_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/origin.jpg',
   // Картинка в шапке окна «Как работает прокачка»
@@ -73,7 +73,8 @@ var QUESTS = [
     strategist: { title: 'План комплексного проекта', task: 'Полный план проекта: какую цель ставим, какие инструменты используем, кого берём в команду и что делаем сами, какой рекламный бюджет обозначаем.',
                   links: [{ key: 'plan', label: 'Ссылка на документ с планом проекта', ph: 'Notion, Google Docs или другой документ' }] } } },
   { id: 'q3', tag: 'Неделя 3', title: 'Переупаковка себя', lvl: 30, proof: 'any',
-    task: 'Сайт-портфолио.' },
+    task: 'Сайт-портфолио. Пришли ссылку на своё портфолио.',
+    links: [{ key: 'portfolio', label: 'Ссылка на портфолио', ph: 'Сайт, Tilda, Notion или другой формат' }] },
   { id: 'q4', tag: 'Неделя 4', title: 'Очередь из клиентов', lvl: 40, proof: 'any',
     task: 'Два запущенных источника клиентов.' },
   { id: 'final', tag: 'Финал', title: 'Финальный босс', proof: 'any', boss: true,
@@ -1912,6 +1913,19 @@ var CHAPTERS = {
         'В каждом зале стоят списанные автоматоны Монолита. Всю неделю ты учишься их приручать, а когда Гриша засчитает главный квест недели, выберешь своего из нескольких, и он займёт место в твоём дашборде персонажа.'
       ]; }
     }
+  },
+  // третья глава в одно окно: без отлёта, сразу локация
+  3: {
+    week: 'q3', fx: 'flight',
+    hall: {
+      kicker: '// глава 3 · челнок «Бродяга» · курс на Ноктюрн', title: 'Пора заняться собой', btn: 'Отправиться на Ноктюрн',
+      text: function () { return [
+        'Вторая неделя позади. Каждый прокачал ремесло своего класса: упаковщики строили маяки, контентщики писали послания, стратеги брали под крыло целые проекты. А у тех, кто сдал главный квест, теперь рядом летает свой автоматон.',
+        'Всё это время ты ' + gw('работал', 'работала') + ' на других. Теперь звёздный челнок «Бродяга» везёт тебя домой на Ноктюрн. Лететь всю неделю, и это время ты потратишь на себя.',
+        'В пути ты собираешь свой именной маяк: кто ты, какие у тебя услуги, какие работы за плечами и сколько стоит твой труд. Когда челнок сядет на Ноктюрне, маяк должен гореть: там начнётся поиск заказчиков.',
+        'Главный квест недели — сайт-портфолио. Когда Гриша его засчитает, персонаж получит 30 уровень. А ещё Ноктюрн славится богатой фауной, так что по завершении главного квеста третьей недели ты сможешь выбрать себе питомца и забрать его с собой.'
+      ]; }
+    }
   }
 };
 function chapterNow() {
@@ -1923,12 +1937,29 @@ function chapterPending() { var n = chapterNow(); return n && seenIds().indexOf(
 function chapterWindow(n, part) {
   var ch = CHAPTERS[n], w = ch[part], img = ((CONFIG.CHAPTER_IMAGES || {})[n] || {})[part] || '';
   var c = (CLASSES[clsKey()] || CLASSES.packer).color;
-  modal((img ? '<div class="ug-origin-img ug-chapter-img"><img src="' + esc(img) + '" alt=""></div>' : '') +
+  modal((img ? '<div class="ug-origin-img ug-chapter-img"><img src="' + esc(img) + '" alt="">' + (ch.fx === 'flight' && part === 'hall' ? flightFx() : '') + '</div>' : '') +
     '<div class="ug-kicker">' + esc(w.kicker) + '</div>' +
     '<h2 class="ug-h2">' + esc(w.title) + '</h2>' +
     '<div class="ug-origin-text">' + w.text().map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
     '<div class="ug-dialog-actions"><button class="ug-btn" data-act="' + (part === 'ferry' ? 'chapter-board' : 'close') + '" data-n="' + n + '">' + esc(w.btn) + '</button></div>',
     part === 'hall' ? c : null, 'ug-origin ug-chapter');
+}
+// эффект полёта поверх картинки главы: встречный поток света, огонь двигателей и редкие искры.
+// Корабль на картинке летит вправо вверх под углом ~17°, поэтому поток повёрнут так же и бежит ему навстречу.
+function flightFx() {
+  var r = function (a, b) { return a + Math.random() * (b - a); }, lanes = '', sparks = '';
+  // корабль идёт полосой ≈39–51% высоты повёрнутого слоя: потоки бегут выше и ниже неё и не закрывают корабль
+  var y = function () { var v = r(4, 84); return v < 39 ? v : v + 12; };
+  for (var i = 0; i < 24; i++) {
+    var yy = y(), near = (yy > 30 && yy < 60);
+    lanes += '<i class="ug-fx-lane" style="top:' + yy.toFixed(1) + '%;animation-duration:' + r(near ? 1.3 : 1.8, near ? 2.2 : 3.2).toFixed(2) + 's;animation-delay:-' + r(0, 3.2).toFixed(2) + 's">' +
+      '<b style="width:' + r(50, near ? 170 : 110).toFixed(0) + 'px;opacity:' + r(.25, near ? .7 : .5).toFixed(2) + '"></b></i>';
+  }
+  for (var j = 0; j < 6; j++) {
+    var sy = y();
+    sparks += '<i class="ug-fx-spark" style="top:' + sy.toFixed(1) + '%;animation-duration:' + r(2.6, 4.2).toFixed(2) + 's;animation-delay:-' + r(0, 4.2).toFixed(2) + 's"></i>';
+  }
+  return '<div class="ug-fx" aria-hidden="true"><div class="ug-fx-wind">' + lanes + sparks + '</div><div class="ug-fx-engine"></div></div>';
 }
 // ждём, пока картинка окна догрузится, чтобы окно открылось сразу с ней (но не дольше limit мс)
 function imgReady(urls, cb, limit) {
@@ -1948,7 +1979,7 @@ function chapterImgs(n) { var c = (CONFIG.CHAPTER_IMAGES || {})[n] || {}; return
 function chapterOpen(n) {
   if (!n || !CHAPTERS[n]) return;
   if (seenIds().indexOf('ach:ch-' + n) < 0) markSeen(seenIds().concat(['ach:ch-' + n]));
-  chapterWindow(n, 'ferry');
+  chapterWindow(n, CHAPTERS[n].ferry ? 'ferry' : 'hall');
 }
 // после всех поздравлений, когда на экране тихо, показываем свежую главу
 function chapterAuto() {
@@ -2236,7 +2267,14 @@ var LESSONS = {
         { type: 'gdoc', title: 'Шаблон задачника в Google Таблицах', url: 'https://docs.google.com/spreadsheets/d/1lbghkzjqs5oIGwkRUM07r3_5Y6R9p7PIwSZQlruRBQE/copy' }] },
     { id: 'w2-skills', cls: 'strategist', title: 'Как автоматизировать ЛЮБЫЕ свои задачи через ИИ СКИЛЛЫ?', workshop: true, date: '30.11', video: 'https://play.boomstream.net/M9kJM1Ka?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:daf763ab588333bab0c1e99f57882699/3xO2HWWw-a1.jpg' }
   ],
-  q3: [], q4: []
+  q3: [
+    { id: 'w3-1', title: 'Как позиционировать себя как маркетолога на 300–500к?', main: true, workshop: true, video: 'https://play.boomstream.net/WPqd2UNP?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:ee869282b999f95c0be77cc3961ade44/WOq8fEDu-a1.jpg' },
+    { id: 'w3-2', title: 'Как сформировать услуги на чек 100–350к?', main: true, workshop: true, video: 'https://play.boomstream.net/Ag0fl1Gp?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:d871f5df36e9a4de0d25e1fcd9ddfaa3/QgRR3Ab6-a1.jpg' },
+    { id: 'w3-3', title: 'Как упаковывать кейсы? Что делать, если их нет, мало или они под NDA?', main: true, workshop: true, video: 'https://play.boomstream.net/qdeGuUmD?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:f314cab395addac3297bfae455be2cf7/9VNyT3LI-a1.jpg' },
+    { id: 'w3-4', title: 'Как собрать ДОРОГОЕ портфолио маркетолога?', main: true, workshop: true, date: '04.12', video: '' },
+    { id: 'w3-5', title: 'ИИ-скилл, который соберёт вам портфолио', date: '04.12', video: '' }
+  ],
+  q4: []
 };
 // в неделях с ветками классов игрок видит общие уроки и программу одного класса:
 // по умолчанию своего, но может переключиться на другой (выбор запоминается в браузере)
@@ -3096,10 +3134,11 @@ var preloaded = [];
   WEEKS.forEach(function (w) { (LESSONS[w] || []).forEach(function (l) { thumbs.push(coverUrl(l)); fulls.push(coverFull(l)); }); });
   // картинки глав сюжета: окно главы открывается сразу после входа, поэтому качаем их первыми
   var chap = [];
-  Object.keys(CONFIG.CHAPTER_IMAGES || {}).forEach(function (n) { var c = CONFIG.CHAPTER_IMAGES[n]; chap.push(c.ferry, c.hall); });
+  Object.keys(CONFIG.CHAPTER_IMAGES || {}).sort(function (a, b) { return b - a; }).forEach(function (n) { var c = CONFIG.CHAPTER_IMAGES[n]; if (c.ferry) chap.push(c.ferry); if (c.hall) chap.push(c.hall); });
   lvl.push(CONFIG.AUTOMATON_SHEET);
-  var flow = [CONFIG.CITY_IMAGE].concat(chap, thumbs, [CONFIG.VILLAGE_IMAGE, CONFIG.GENDER_IMAGES.m, CONFIG.GENDER_IMAGES.f], cls, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], lvl, fulls);
-  if (startNick) flow = [CONFIG.CITY_IMAGE].concat(chap, lvl, thumbs, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], fulls, flow);
+  // свежая глава идёт первой: её окно открывается сразу после входа
+  var flow = chap.slice(0, 1).concat([CONFIG.CITY_IMAGE], chap, thumbs, [CONFIG.VILLAGE_IMAGE, CONFIG.GENDER_IMAGES.m, CONFIG.GENDER_IMAGES.f], cls, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], lvl, fulls);
+  if (startNick) flow = chap.slice(0, 1).concat([CONFIG.CITY_IMAGE], chap, lvl, thumbs, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], fulls, flow);
   var seen = {}, queue = flow.filter(function (u) { if (!u || seen[u] || /^data:/.test(u)) return false; seen[u] = 1; return true; });
   var next = function () {
     var url = queue.shift();
