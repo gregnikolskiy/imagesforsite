@@ -1205,3 +1205,16 @@
 #ug-root .ug-art-end svg{width:16px;height:16px}
 #ug-root .ug-lchip.is-text{color:var(--acc);border:1px solid var(--acc);background:rgba(255,255,255,.03)}
 @media (max-width:700px){#ug-root .ug-article{font-size:14px}#ug-root .ug-article td:first-child{width:auto}#ug-root .ug-article table{min-width:460px}}
+#ug-root .ug-chapter > div.ug-kicker:first-of-type{margin-top:16px}
+/* ---------- полёт в окне главы 3 ---------- */
+#ug-root .ug-chapter-img{overflow:hidden}
+#ug-root .ug-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#ug-root .ug-fx-wind{position:absolute;left:-30%;top:-45%;width:160%;height:190%;transform:rotate(-16.6deg)}
+#ug-root .ug-fx-lane{position:absolute;left:0;width:100%;height:0;animation:ug-fx-lane linear infinite}
+#ug-root .ug-fx-lane b{position:absolute;left:100%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(150,240,255,0),rgba(190,245,255,.9) 70%,#fff);box-shadow:0 0 6px rgba(120,230,255,.7)}
+@keyframes ug-fx-lane{from{transform:translateX(0)}to{transform:translateX(-115%)}}
+#ug-root .ug-fx-spark{position:absolute;left:100%;width:3px;height:3px;background:#ffe9a8;box-shadow:0 0 6px #ffb84d;animation:ug-fx-spark linear infinite}
+@keyframes ug-fx-spark{from{transform:translateX(0);opacity:0}10%{opacity:1}to{transform:translateX(-1900px);opacity:0}}
+#ug-root .ug-fx-engine{position:absolute;left:66%;top:35%;width:10%;aspect-ratio:1;margin:-5% 0 0 -5%;border-radius:50%;background:radial-gradient(circle,rgba(220,250,255,.95),rgba(80,200,255,.55) 35%,rgba(40,120,255,0) 70%);mix-blend-mode:screen;animation:ug-fx-engine .14s ease-in-out infinite alternate}
+@keyframes ug-fx-engine{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#ug-root .ug-fx{display:none}}
