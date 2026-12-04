@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612020343',
+  BUILD: '202612040437',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -1732,7 +1732,9 @@ var SKILLS = {
     content: [{ name: 'Контент-план Никольского', desc: 'Собирает контент-планы для Telegram-канала, Инстаграма или Threads по методологии Гриши.', url: 'https://t.me/c/3987431320/148/163'},
       { id: 'q2-reels', name: 'Сценарии рилсов Никольского', desc: 'Разбирает твои рилсы и рилсы конкурентов, собирает паспорт рилсов в Notion, предлагает идеи и пишет сценарии.', url: 'https://t.me/c/3987431320/148/207' },
       { id: 'q2-carousels', name: 'Карусели Никольского', desc: 'Пишет тексты каруселей для Инстаграма по слайдам и верстает их в стиле автора.', url: 'https://t.me/c/3987431320/148/208' }]
-  } }
+  } },
+  // третья неделя общая: один скилл для всех классов
+  q3: { name: 'Портфолио Никольского', desc: 'Собирает тебе сайт-портфолио по шагам: бриф, структура, тексты, прототип и готовый сайт по методологии Гриши.', url: 'https://t.me/c/3987431320/269/280' }
 };
 // скилл недели для класса игрока (или общий для всех)
 function skillOf(w) {
@@ -2271,8 +2273,9 @@ var LESSONS = {
     { id: 'w3-1', title: 'Как позиционировать себя как маркетолога на 300–500к?', main: true, workshop: true, video: 'https://play.boomstream.net/WPqd2UNP?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:ee869282b999f95c0be77cc3961ade44/WOq8fEDu-a1.jpg' },
     { id: 'w3-2', title: 'Как сформировать услуги на чек 100–350к?', main: true, workshop: true, video: 'https://play.boomstream.net/Ag0fl1Gp?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:d871f5df36e9a4de0d25e1fcd9ddfaa3/QgRR3Ab6-a1.jpg' },
     { id: 'w3-3', title: 'Как упаковывать кейсы? Что делать, если их нет, мало или они под NDA?', main: true, workshop: true, video: 'https://play.boomstream.net/qdeGuUmD?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:f314cab395addac3297bfae455be2cf7/9VNyT3LI-a1.jpg' },
-    { id: 'w3-4', title: 'Как собрать ДОРОГОЕ портфолио маркетолога?', main: true, workshop: true, date: '04.12', video: '' },
-    { id: 'w3-5', title: 'ИИ-скилл, который соберёт вам портфолио', date: '04.12', video: '' }
+    { id: 'w3-4', title: 'Как собрать сильное портфолио дорогого маркетолога?', main: true, workshop: true, date: '04.12', video: 'https://play.boomstream.net/mAHfrrET?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:9bc86fed2e58cf26c982a670944c2dd8/RWl72wY1-a1.jpg' },
+    { id: 'w3-5', title: 'Как заставить ИИ сделать портфолио за вас?', date: '04.12', video: 'https://play.boomstream.net/eo0wf500?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:29accd8a0385aa193043530231c5fb8e/8cVa3JO8-a1.jpg',
+      note: { q: 'Где взять скилл «Портфолио Никольского»?', a: 'Он уже ждёт тебя в дашборде персонажа, в разделе «ИИ-скиллы». Там же ссылка на сообщение в чате «Апгрейда» с файлами.', act: 'goto-skills', btn: 'Перейти к скиллам' } }
   ],
   q4: []
 };
