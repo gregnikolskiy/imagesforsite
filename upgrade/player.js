@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612111202',
+  BUILD: '202612111232',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -32,7 +32,7 @@ var CONFIG = {
   // куда ведёт кнопка «Забрать в чате» у нового скилла; пусто: в чат потока
   SKILLS_URL: 'https://t.me/c/3987431320/2',
   // картинки ачивок: квадратные, рамку и свечение рисует страница
-  ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg', tamer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-tamer.jpg' },
+  ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg', tamer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-tamer.jpg', genius: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-genius.jpg' },
   // автоматоны: один спрайт-лист 3×3 на прозрачном фоне
   PET_SHEET: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/pets.png',
   PET_GLOW: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/pets-glow.png',
@@ -2195,7 +2195,8 @@ var ACHIEVEMENTS = [
   { id: 'pioneer', key: 'первопроходец', title: 'Первопроходец', desc: 'За выполнение всех доступных квестов в первый день запуска «Апгрейда».' },
   { id: 'vanguard', key: 'авангард', title: 'Авангард', desc: 'За одно из трёх первых мест в сдаче главного квеста недели.' },
   { id: 'saturday', key: 'субботний апгрейд', alias: ['субботний'], title: 'Субботний апгрейд', desc: 'За два главных урока первой недели, просмотренные в выходные.' },
-  { id: 'tamer', key: 'укротитель машин', alias: ['укротитель'], title: 'Укротитель машин', desc: 'За одно из первых мест в своём классе по сдаче квеста второй недели: двое первых упаковщиков, двое первых контентщиков и трое первых стратегов.' }
+  { id: 'tamer', key: 'укротитель машин', alias: ['укротитель'], title: 'Укротитель машин', desc: 'За одно из первых мест в своём классе по сдаче квеста второй недели: двое первых упаковщиков, двое первых контентщиков и трое первых стратегов.' },
+  { id: 'genius', key: 'гений самопрезентации', alias: ['гений'], title: 'Гений самопрезентации', desc: 'За одно из пяти первых мест по главному квесту третьей недели «Переупаковка себя».' },
 ];
 var BOARD_MIN = 4; // сколько ячеек на доске минимум, пустые закрыты замком
 function myAchievements() {
@@ -2238,7 +2239,9 @@ function boardHtml(fresh) {
     var pending = fresh.indexOf(a.id) >= 0;
     cells += '<div class="ug-bslot' + (pending ? ' is-pending' : '') + '" data-ach="' + a.id + '" data-act="ach-info">' + (pending ? '' : badgeHtml(a)) + '</div>';
   });
-  for (var i = mine.length; i < BOARD_MIN; i++) cells += '<div class="ug-bslot is-empty" data-act="ach-locked">' + lockedBadge() + '</div>';
+  // ряд всегда заполнен до конца: свободные ячейки закрыты замком
+  var total = Math.max(BOARD_MIN, Math.ceil(mine.length / 4) * 4);
+  for (var i = mine.length; i < total; i++) cells += '<div class="ug-bslot is-empty" data-act="ach-locked">' + lockedBadge() + '</div>';
   return '<section class="ug-board" id="ug-board"><div class="ug-board-h"><span>Достижения</span><span class="mono">' + mine.length + '</span></div>' +
     '<div class="ug-board-grid">' + cells + '</div></section>';
 }
