@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612040437',
+  BUILD: '202612111202',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -16,7 +16,7 @@ var CONFIG = {
   IMAGES: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/class-f-strategist.jpg' } },
   // LEVEL_IMAGES — облик персонажа по уровням: с какого уровня какая картинка.
   // Профиль и экран «Персонаж создан». Уровень 1–9 — стартовый облик; 10, 20… добавишь позже.
-  LEVEL_IMAGES: { 1: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-strategist.jpg' } }, 10: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-strategist.jpg' } }, 20: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-strategist.jpg' } } },
+  LEVEL_IMAGES: { 1: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl1-f-strategist.jpg' } }, 10: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl10-f-strategist.jpg' } }, 20: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl20-f-strategist.jpg' } }, 30: { m: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-m-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-m-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-m-strategist.jpg' }, f: { packer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-f-packer.jpg', content: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-f-content.jpg', strategist: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/lvl30-f-strategist.jpg' } } },
   // Картинки на экране выбора пола (необязательно)
   GENDER_IMAGES: { m: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/gender-m.jpg', f: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/gender-f.jpg' },
   // Фоны: город (вход и загрузка), деревня (лор), родная планета персонажа (окно «История персонажа»)
@@ -34,6 +34,8 @@ var CONFIG = {
   // картинки ачивок: квадратные, рамку и свечение рисует страница
   ACH_IMAGES: { pioneer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-pioneer.jpg', vanguard: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-vanguard.jpg', saturday: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-saturday.jpg', tamer: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ach-tamer.jpg' },
   // автоматоны: один спрайт-лист 3×3 на прозрачном фоне
+  PET_SHEET: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/pets.png',
+  PET_GLOW: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/pets-glow.png',
   AUTOMATON_SHEET: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/automatons.png',
   // Музыка на время создания персонажа. Пусто = встроенный синтезаторный трек.
   // Можно вставить ссылку на mp3 с бесплатной лицензией.
@@ -1487,7 +1489,7 @@ function screenDash() {
       '<button class="ug-link" data-act="logout">' + ico('swap') + 'Сменить игрока</button></header>' +
       '<div class="ug-dash">' +
         '<aside class="ug-hero">' +
-          '<div class="ug-hero-img" data-act="poke" title="Нажми на персонажа">' + avatar(g, k, lvl, autoLayer(autoOf(), k)) + '<div class="ug-frame"></div><div class="ug-bubble" id="ug-bubble"></div>' +
+          '<div class="ug-hero-img" data-act="poke" title="Нажми на персонажа">' + avatar(g, k, lvl, autoLayer(autoOf(), k, lvl) + petLayer(petOf())) + '<div class="ug-frame"></div><div class="ug-bubble" id="ug-bubble"></div>' +
             // уровень лежит поверх нижней части портрета, чтобы доска достижений помещалась в экран
             '<div class="ug-level is-over" id="ug-level"><div class="ug-level-row"><div class="ug-level-num"><span id="ug-lvl-n">' + fromLvl + '</span><small>/ ' + MAX_LVL + '</small></div><div class="ug-level-lbl">УРОВЕНЬ</div></div>' +
             '<div class="ug-segs" id="ug-segs">' + segs + '</div><div class="ug-segs-cap mono">' + caps + '</div></div></div>' +
@@ -1529,18 +1531,122 @@ function screenDash() {
   if (S.player && S.player.pinSet === false) pinSetupModal(effects); else effects();
 }
 
+/* питомец: выбирается на уровне PET_LVL, когда засчитан главный квест третьей недели.
+   Выбор хранится отметкой ach:pet-<id> в списке «показано» (рядом с ach:evo-30), а если Гриша впишет
+   название в колонку «питомец», берётся оно. Порядок повторяет лист 3×3, s — размер: крупные звери больше. */
+var PET_LVL = 30;
+var PETS = [
+  { id: 'wolf',  name: 'Волчок',    cls: 'strategist', s: 1 },    { id: 'griffin', name: 'Грифон', cls: 'strategist', s: 1.04 }, { id: 'cat',   name: 'Котик',    cls: 'strategist', s: .93 },
+  { id: 'fox',   name: 'Лисичка',   cls: 'content',    s: .95 },  { id: 'drake',   name: 'Дракоша', cls: 'content',   s: .98 },  { id: 'deer',  name: 'Рогастик', cls: 'content',    s: 1.04 },
+  { id: 'bear',  name: 'Косолапик', cls: 'packer',     s: 1.12, dy: .3 }, { id: 'bird',   name: 'Птаха',   cls: 'packer',     s: 1 },    { id: 'saber', name: 'Саблезуб', cls: 'packer',     s: 1.08 }
+];
+function petBy(v) {
+  v = String(v || '').trim().toLowerCase();
+  return PETS.filter(function (x) { return x.id === v || x.name.toLowerCase() === v; })[0] || null;
+}
+function petOf() {
+  if (!CONFIG.PET_SHEET || !S.player) return null;
+  var byName = petBy(S.player.pet); if (byName) return byName;
+  var mark = seenIds().filter(function (id) { return id.indexOf('ach:pet-') === 0; })[0];
+  return mark ? petBy(mark.slice(8)) : null;
+}
+function petOpen() { return !!CONFIG.PET_SHEET && level() >= PET_LVL; }
+function petSprite(x) {
+  var i = PETS.indexOf(x);
+  return '<i class="ug-pet-sp" style="background-position:' + (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%"></i>';
+}
+// питомец стоит впереди справа, заходит на край плаща; огоньки на жилете и глаза мигают, от подставки поднимаются искры
+function petLayer(x) {
+  if (!x) return '';
+  var i0 = PETS.indexOf(x), pos = (i0 % 3) * 50 + '% ' + Math.floor(i0 / 3) * 50 + '%';
+  var glow = CONFIG.PET_GLOW ? '<i class="ug-pet-glow" style="background-position:' + pos + ';animation-delay:-' + (i0 * 0.7).toFixed(1) + 's"></i>' : '';
+  var motes = '';
+  for (var i = 0; i < 5; i++) {
+    motes += '<i style="left:' + (22 + (i * 47) % 58) + '%;animation-delay:-' + (i * 0.55).toFixed(2) + 's;animation-duration:' + (2.6 + (i % 3) * 0.6).toFixed(1) + 's"></i>';
+  }
+  return '<div class="ug-auto-layer ug-pet-layer"><div class="ug-pet" style="--tc:' + CLASSES[x.cls].color + ';--s:' + x.s + ';--dy:' + (x.dy || 0) + '%">' +
+    petSprite(x) + glow + '<span class="ug-pet-motes">' + motes + '</span></div></div>';
+}
 function petCard() {
-  var pet = S.player && S.player.pet;
+  var x = petOf(), pet = S.player && S.player.pet;
+  if (x) {
+    return '<div class="ug-petcard is-open has-pet" data-act="pet-info" style="--tc:' + CLASSES[x.cls].color + '"><div class="ug-pet-egg">' + petSprite(x) + '</div>' +
+      '<div><div class="ug-pet-k mono">Питомец</div><div class="ug-pet-t">' + esc(x.name) + '</div></div></div>';
+  }
   if (pet) {
     return '<div class="ug-petcard is-open"><div class="ug-pet-egg">' + ico('paw') + '</div>' +
       '<div><div class="ug-pet-k mono">Питомец</div><div class="ug-pet-t">' + esc(pet) + '</div></div></div>';
   }
-  return '<div class="ug-petcard" data-act="egg"><div class="ug-pet-egg">' +
-      '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M24 3C13 3 6 21 6 33c0 12 8 20 18 20s18-8 18-20C42 21 35 3 24 3z" fill="rgba(255,255,255,.05)" stroke="currentColor" stroke-width="2"/>' +
-      '<path d="M8 33l6 3 5-4 5 4 5-4 5 4 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' +
-      '<text x="24" y="26" text-anchor="middle" font-family="Russo One,Unbounded,sans-serif" font-size="17" fill="currentColor">?</text></svg>' +
+  if (petOpen()) {
+    return '<div class="ug-petcard is-pick" data-act="pet-open"><span class="ug-pet-new">выбери</span><div class="ug-pet-egg">' + EGG_SVG + '</div>' +
+      '<div><div class="ug-pet-t">Питомец</div><div class="ug-pet-d">ждёт тебя на Ноктюрне</div></div></div>';
+  }
+  return '<div class="ug-petcard" data-act="egg"><div class="ug-pet-egg">' + EGG_SVG + '</div>' +
+    '<div><div class="ug-pet-t">Питомец</div><div class="ug-pet-d">' + ico('lock') + 'на ' + PET_LVL + ' уровне</div></div></div>';
+}
+var EGG_SVG = '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M24 3C13 3 6 21 6 33c0 12 8 20 18 20s18-8 18-20C42 21 35 3 24 3z" fill="rgba(255,255,255,.05)" stroke="currentColor" stroke-width="2"/>' +
+  '<path d="M8 33l6 3 5-4 5 4 5-4 5 4 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' +
+  '<text x="24" y="26" text-anchor="middle" font-family="Russo One,Unbounded,sans-serif" font-size="17" fill="currentColor">?</text></svg>';
+function petWhy() {
+  return 'Челнок «Бродяга» садится на Ноктюрне, а Ноктюрн славится богатой фауной. Выбери питомца, который пойдёт с тобой дальше.';
+}
+/* окно выбора питомца: как у автоматона, слева персонаж (с автоматоном, если он есть), справа плитка 3×3 */
+function petPicker() {
+  if (petOf()) return; // выбор окончательный
+  var g = genKey(), k = clsKey(), c = (CLASSES[k] || CLASSES.packer).color;
+  var order = PETS.filter(function (x) { return x.cls === k; }).concat(PETS.filter(function (x) { return x.cls !== k; }));
+  var first = order[0];
+  S.petTry = first.id; S.petBusy = false; S.petSure = '';
+  var img = levelImage(g, k, Math.max(level(), PET_LVL));
+  var tiles = order.map(function (x) {
+    return '<button type="button" class="ug-ap-tile is-pet' + (x === first ? ' is-on' : '') + '" data-act="pet-try" data-id="' + x.id + '" style="--tc:' + CLASSES[x.cls].color + '">' +
+      petSprite(x) + '<span>' + esc(x.name) + '</span></button>';
+  }).join('');
+  modal('<div class="ug-ap">' +
+    '<div class="ug-kicker">// уровень ' + PET_LVL + ' · Ноктюрн</div>' +
+    '<h2 class="ug-h2">Выбери питомца</h2>' +
+    '<p class="ug-p">Примерь любого из девяти зверей Ноктюрна и забери того, кто нравится. Цвет не привязан к классу. Питомец выбирается один раз, сменить его потом нельзя.</p>' +
+    '<div class="ug-ap-body">' +
+      '<div class="ug-ap-hero"><div class="ug-portrait">' + (img ? '<img src="' + esc(img) + '" alt="">' : '') + autoLayer(autoOf(), k, Math.max(level(), PET_LVL)) + '<div id="ug-pp-layer">' + petLayer(first) + '</div></div>' +
+        '<div class="ug-ap-cur"><span class="mono">с тобой</span><b id="ug-pp-name">' + esc(first.name) + '</b></div></div>' +
+      '<div class="ug-ap-side"><div class="ug-ap-grid">' + tiles + '</div>' +
+        '<div class="ug-dialog-actions"><button class="ug-btn" data-act="pet-pick" id="ug-pp-go">Выбрать</button></div></div>' +
     '</div>' +
-    '<div><div class="ug-pet-t">Питомец</div><div class="ug-pet-d">' + ico('lock') + 'на 30 уровне</div></div></div>';
+  '</div>', c, 'ug-ap-dialog');
+}
+function petTry(id) {
+  var x = petBy(id); if (!x || S.petBusy) return;
+  S.petTry = x.id; S.petSure = '';
+  var go = root.querySelector('#ug-pp-go'); if (go) { go.textContent = 'Выбрать'; go.classList.remove('is-sure'); }
+  root.querySelectorAll('.ug-ap-tile').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-id') === x.id); });
+  var layer = root.querySelector('#ug-pp-layer'), name = root.querySelector('#ug-pp-name');
+  if (layer) layer.innerHTML = petLayer(x);
+  if (name) { name.textContent = x.name; name.style.color = CLASSES[x.cls].color; }
+  music.sfx('tick');
+}
+function petPick() {
+  var x = petBy(S.petTry), btn = root.querySelector('#ug-pp-go');
+  if (!x || S.petBusy || !S.player) return;
+  if (petOf()) { closeModal(); return; }
+  if (S.petSure !== x.id) {
+    S.petSure = x.id;
+    if (btn) { btn.textContent = 'Подтвердить: ' + x.name; btn.classList.add('is-sure'); }
+    music.sfx('tick');
+    return;
+  }
+  // выбор пишется в список «показано» (он уходит в таблицу), поэтому переживёт смену устройства
+  markSeen(seenIds().concat(['ach:pet-' + x.id]));
+  petRefresh();
+  closeModal();
+  achievement(x.name + ' теперь с тобой', 'Питомец выбран');
+}
+function petRefresh() {
+  var p = root.querySelector('.ug-hero-img .ug-portrait'), x = petOf();
+  if (p) {
+    var old = p.querySelector('.ug-pet-layer'); if (old) old.remove();
+    if (x && p.querySelector('img')) p.insertAdjacentHTML('beforeend', petLayer(x));
+  }
+  var card = root.querySelector('.ug-loot .ug-petcard:not(.ug-weapon)'); if (card) card.outerHTML = petCard();
 }
 
 /* автоматон: игрок выбирает его сам на уровне AUTOMATON_LVL, когда засчитан главный квест второй недели.
@@ -1562,9 +1668,11 @@ function autoSprite(a) {
   return '<i class="ug-auto-sp" style="background-position:' + (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%"></i>';
 }
 // автоматон парит у плеча персонажа: у стратега справа (слева посох), у упаковщика и контентщика слева
-function autoLayer(a, cls) {
+function autoLayer(a, cls, lvl) {
   if (!a) return '';
-  return '<div class="ug-auto-layer"><div class="ug-auto' + (cls === 'strategist' ? ' is-right' : '') + '" style="--tc:' + CLASSES[a.cls].color + '">' + autoSprite(a) + '</div></div>';
+  // на облике 30 уровня у всех классов автоматон парит справа у головы, над питомцем
+  var l30 = (lvl == null ? level() : lvl) >= PET_LVL && !!levelImage(genKey(), cls, PET_LVL);
+  return '<div class="ug-auto-layer"><div class="ug-auto' + (cls === 'strategist' ? ' is-right' : '') + (l30 ? ' is-l30' : '') + '" style="--tc:' + CLASSES[a.cls].color + '">' + autoSprite(a) + '</div></div>';
 }
 var CORE_SVG = '<svg viewBox="0 0 48 56" aria-hidden="true" class="ug-core">' +
   '<g class="ug-core-orbit"><ellipse cx="24" cy="28" rx="22" ry="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>' +
@@ -1619,7 +1727,7 @@ function autoPicker() {
     '<h2 class="ug-h2">Выбери автоматона</h2>' +
     '<p class="ug-p">Примерь любого из девяти списанных автоматонов Монолита и забери того, кто нравится. Цвет не привязан к классу. Автоматон выбирается один раз, сменить его потом нельзя.</p>' +
     '<div class="ug-ap-body">' +
-      '<div class="ug-ap-hero"><div class="ug-portrait">' + (img ? '<img src="' + esc(img) + '" alt="">' : '') + '<div id="ug-ap-layer">' + autoLayer(first, k) + '</div></div>' +
+      '<div class="ug-ap-hero"><div class="ug-portrait">' + (img ? '<img src="' + esc(img) + '" alt="">' : '') + '<div id="ug-ap-layer">' + autoLayer(first, k, Math.max(level(), AUTOMATON_LVL)) + '</div></div>' +
         '<div class="ug-ap-cur"><span class="mono">с тобой</span><b id="ug-ap-name">' + esc(first.name) + '</b></div></div>' +
       '<div class="ug-ap-side"><div class="ug-ap-grid">' + tiles + '</div>' +
         '<div class="ug-dialog-actions"><button class="ug-btn" data-act="auto-pick" id="ug-ap-go">Выбрать</button></div></div>' +
@@ -1632,7 +1740,7 @@ function autoTry(id) {
   var go = root.querySelector('#ug-ap-go'); if (go) { go.textContent = 'Выбрать'; go.classList.remove('is-sure'); }
   root.querySelectorAll('.ug-ap-tile').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-id') === a.id); });
   var layer = root.querySelector('#ug-ap-layer'), name = root.querySelector('#ug-ap-name');
-  if (layer) layer.innerHTML = autoLayer(a, clsKey());
+  if (layer) layer.innerHTML = autoLayer(a, clsKey(), Math.max(level(), AUTOMATON_LVL));
   if (name) { name.textContent = a.name; name.style.color = CLASSES[a.cls].color; }
   music.sfx('tick');
 }
@@ -1663,14 +1771,15 @@ function autoPick() {
     autoRefresh();
     closeModal();
     achievement(a.name + ' теперь с тобой', 'Автоматон приручён');
+    if (petOpen() && !petOf() && !(S.player && S.player.pet)) setTimeout(petPicker, 1400);
   }).catch(fail);
 }
 // после выбора обновляем дашборд на месте: автоматон у персонажа и карточка под ним
 function autoRefresh() {
   var p = root.querySelector('.ug-hero-img .ug-portrait'), a = autoOf();
   if (p) {
-    var old = p.querySelector('.ug-auto-layer'); if (old) old.remove();
-    if (a && p.querySelector('img')) p.insertAdjacentHTML('beforeend', autoLayer(a, clsKey()));
+    var old = p.querySelector('.ug-auto-layer:not(.ug-pet-layer)'); if (old) old.remove();
+    if (a && p.querySelector('img')) p.insertAdjacentHTML('afterbegin', autoLayer(a, clsKey()).replace('<div class="ug-auto-layer"', '<div class="ug-auto-layer" style="z-index:2"'));
   }
   var card = root.querySelector('.ug-loot .ug-weapon'); if (card) card.outerHTML = weaponCard();
 }
@@ -2021,6 +2130,7 @@ function pendingEvolution(seenBefore) {
 }
 // старый персонаж заряжается, вспышка, появляется новый, потом оба встают рядом: «до» и «после»
 var DEMO_EVO = false;
+function evoImg(u) { return '<img src="' + esc(u) + '" alt="">'; }
 function evolution(q, from, to, oldImg, newImg) {
   var c = (CLASSES[clsKey()] || CLASSES.packer).color, timers = [], parts = '', sparks = '';
   if (S.nick && !DEMO_EVO) markSeen(seenIds().concat(['ach:evo-' + to]));
@@ -2034,23 +2144,25 @@ function evolution(q, from, to, oldImg, newImg) {
     sparks += '<i style="--x:' + Math.round(Math.cos(b) * rr) + 'px;--y:' + Math.round(Math.sin(b) * rr) + 'px;animation-delay:' + (j % 5) * 0.03 + 's"></i>';
   }
   var pick = !!S.player && to >= AUTOMATON_LVL && !!CONFIG.AUTOMATON_SHEET && !autoOf() && !(S.player.weapon);
+  var petPick = !pick && !!S.player && to >= PET_LVL && !!CONFIG.PET_SHEET && !petOf() && !S.player.pet;
   modal('<div class="ug-evo is-intro" style="--cc:' + c + '">' +
     '<div class="ug-kicker">// квест засчитан · «' + esc(q.title) + '»</div>' +
     '<div class="ug-evo-lvl"><span class="ug-evo-lvl-k">LEVEL</span> <b id="ug-evo-n">' + from + '</b></div>' +
     '<div class="ug-evo-stage" data-act="evo-skip">' +
       '<div class="ug-evo-rays"></div><div class="ug-evo-ring"></div>' +
       '<div class="ug-evo-parts">' + parts + '</div>' +
-      '<div class="ug-evo-card is-old"><img src="' + esc(oldImg) + '" alt=""><div class="ug-evo-tag">до · ур. ' + from + '</div></div>' +
+      '<div class="ug-evo-card is-old">' + evoImg(oldImg) + '<div class="ug-evo-tag">до · ур. ' + from + '</div></div>' +
       '<div class="ug-evo-arrow">' + ico('arrow') + '</div>' +
-      '<div class="ug-evo-card is-new"><img src="' + esc(newImg) + '" alt=""><div class="ug-evo-tag">после · ур. ' + to + '</div></div>' +
+      '<div class="ug-evo-card is-new">' + evoImg(newImg) + '<div class="ug-evo-tag">после · ур. ' + to + '</div></div>' +
       '<div class="ug-evo-sparks">' + sparks + '</div><div class="ug-evo-flash"></div>' +
     '</div>' +
     '<div class="ug-evo-end">' +
       '<h2 class="ug-h2">Новый облик</h2>' +
       '<p class="ug-p">Гриша утвердил квест, персонаж достиг ' + to + ' уровня и прокачался. Так он выглядел раньше, а так выглядит теперь.</p>' +
-      (pick ? '<p class="ug-p ug-evo-why">' + esc(autoWhy()) + '</p>' : '') +
+      (pick ? '<p class="ug-p ug-evo-why">' + esc(autoWhy()) + '</p>' : petPick ? '<p class="ug-p ug-evo-why">' + esc(petWhy()) + '</p>' : '') +
       '<div class="ug-dialog-actions">' + (pick
         ? '<button class="ug-btn" data-act="auto-open">Выбрать автоматона</button>'
+        : petPick ? '<button class="ug-btn" data-act="pet-open">Выбрать питомца</button>'
         : '<button class="ug-btn" data-act="close">Вперёд</button>') + '</div>' +
     '</div>' +
   '</div>', c, 'ug-congrats ug-evo-dialog');
@@ -2109,6 +2221,8 @@ var OCT = (function () {
 })();
 root.style.setProperty('--oct', OCT);
 if (CONFIG.AUTOMATON_SHEET) root.style.setProperty('--auto-sheet', 'url("' + CONFIG.AUTOMATON_SHEET + '")');
+if (CONFIG.PET_SHEET) root.style.setProperty('--pet-sheet', 'url("' + CONFIG.PET_SHEET + '")');
+if (CONFIG.PET_GLOW) root.style.setProperty('--pet-glow', 'url("' + CONFIG.PET_GLOW + '")');
 function badgeHtml(a, extra) {
   var img = (CONFIG.ACH_IMAGES || {})[a.id];
   return '<div class="ug-badge ' + (extra || '') + '"><div class="ug-badge-o"><div class="ug-badge-f"><div class="ug-badge-l">' +
@@ -2917,7 +3031,7 @@ function demoPanel() {
     '<button data-act="demo-approve">Засчитать сданные квесты</button>' +
     '<button data-act="demo-rework">Вернуть на доработку</button>' +
     '<button data-act="demo-week">Открыть следующую неделю</button>' +
-    '<button data-act="demo-pet">Выдать питомца</button>' +
+    '<button data-act="demo-pet">Выбрать питомца</button>' +
     '<button data-act="demo-weapon">Выбрать автоматона</button>' +
     '<button data-act="demo-ach">Выдать следующую ачивку</button>' +
     '<button data-act="demo-evo">Показать прокачку облика</button>' +
@@ -2985,6 +3099,10 @@ var ACTIONS = {
   // из окна нового облика в выбор автоматона: рост уровня и ачивки подождут, пока игрок выбирает
   'auto-open': function () { var keep = S.afterClose; S.afterClose = null; autoPicker(); S.afterClose = keep; },
   'auto-try': function (el) { autoTry(el.getAttribute('data-id')); },
+  'pet-open': function () { var keep = S.afterClose; S.afterClose = null; petPicker(); S.afterClose = keep; },
+  'pet-try': function (el) { petTry(el.getAttribute('data-id')); },
+  'pet-pick': function () { petPick(); },
+  'pet-info': function () { var x = petOf(); if (x) toast(x.name + ' всегда рядом. Питомец выбирается один раз.'); },
   'auto-pick': function () { autoPick(); },
   'prompt-more': function (el) {
     var box = el.previousElementSibling; if (!box) return;
@@ -3028,7 +3146,7 @@ var ACTIONS = {
     demoMutate(function (db) { db.settings[target].open = true; db.settings[target].deadline = 'вс, 23:59 МСК'; });
     toast('Открыта ' + (questView(QUESTS.filter(function (q) { return q.id === target; })[0]).tag || 'неделя').toLowerCase());
   },
-  'demo-pet': function () { demoMutate(function (db) { var p = db.players[S.nick]; if (p) p.pet = 'Кибер-лис'; }); },
+  'demo-pet': function () { var db = demoDb.load(), p = db.players[S.nick]; if (p) { p.pet = ''; demoDb.save(db); } if (S.player) S.player.pet = ''; store.set('ug_seen_' + S.nick, JSON.stringify(seenIds().filter(function (id) { return id.indexOf('ach:pet-') !== 0; }))); if (S.player) S.player.seen = (S.player.seen || []).filter(function (id) { return id.indexOf('ach:pet-') !== 0; }); petRefresh(); petPicker(); },
   'evo-skip': function () { if (S.evoSkip) S.evoSkip(); },
   'chapter': function (el) { var n = +el.getAttribute('data-n'); imgReady(chapterImgs(n), function () { chapterOpen(n); }, 4000); },
   'chapter-board': function (el) {
@@ -3138,7 +3256,7 @@ var preloaded = [];
   // картинки глав сюжета: окно главы открывается сразу после входа, поэтому качаем их первыми
   var chap = [];
   Object.keys(CONFIG.CHAPTER_IMAGES || {}).sort(function (a, b) { return b - a; }).forEach(function (n) { var c = CONFIG.CHAPTER_IMAGES[n]; if (c.ferry) chap.push(c.ferry); if (c.hall) chap.push(c.hall); });
-  lvl.push(CONFIG.AUTOMATON_SHEET);
+  lvl.push(CONFIG.AUTOMATON_SHEET, CONFIG.PET_SHEET, CONFIG.PET_GLOW);
   // свежая глава идёт первой: её окно открывается сразу после входа
   var flow = chap.slice(0, 1).concat([CONFIG.CITY_IMAGE], chap, thumbs, [CONFIG.VILLAGE_IMAGE, CONFIG.GENDER_IMAGES.m, CONFIG.GENDER_IMAGES.f], cls, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], lvl, fulls);
   if (startNick) flow = chap.slice(0, 1).concat([CONFIG.CITY_IMAGE], chap, lvl, thumbs, [CONFIG.ORIGIN_IMAGE, CONFIG.GUIDE_IMAGE], fulls, flow);
