@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612111232',
+  BUILD: '202612120631',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -22,7 +22,9 @@ var CONFIG = {
   // Фоны: город (вход и загрузка), деревня (лор), родная планета персонажа (окно «История персонажа»)
   CITY_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/city.jpg',
   // картинки глав: паром и новая локация
-  CHAPTER_IMAGES: { 2: { ferry: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-ferry.jpg', hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-hall.jpg' }, 3: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch3-hall.jpg' } },
+  // ники учеников на тарифе «Личный», им открыты уроки с пометкой personal: true
+  PERSONAL: [],
+  CHAPTER_IMAGES: { 2: { ferry: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-ferry.jpg', hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-hall.jpg' }, 3: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch3-hall.jpg' }, 4: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch4-hall.jpg' } },
   VILLAGE_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/village.jpg',
   ORIGIN_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/origin.jpg',
   // Картинка в шапке окна «Как работает прокачка»
@@ -78,7 +80,11 @@ var QUESTS = [
     task: 'Сайт-портфолио. Пришли ссылку на своё портфолио.',
     links: [{ key: 'portfolio', label: 'Ссылка на портфолио', ph: 'Сайт, Tilda, Notion или другой формат' }] },
   { id: 'q4', tag: 'Неделя 4', title: 'Очередь из клиентов', lvl: 40, proof: 'any',
-    task: 'Два запущенных источника клиентов.' },
+    task: 'Сделай 20 действий, направленных на поиск клиентов, и пришли скриншоты.',
+    more: { lead: 'Действия зависят от того, где ты ищешь клиентов. Это могут быть:',
+            items: ['Индивидуальный ответ на вакансию', 'Рилс или тред', 'Холодное сообщение', 'Любое другое действие, направленное на закрытие клиента (их полный перечень в уроках)'],
+            after: '20 действий — минимальный набор, чтобы получить несколько звонков и хотя бы 1–3 новых клиентов.' },
+    shots: 20 },
   { id: 'final', tag: 'Финал', title: 'Финальный босс', proof: 'any', boss: true,
     task: 'Демо-день: покажи лист персонажа «до» и «после». Три лучших апгрейда получают приз.' }
 ];
@@ -343,6 +349,13 @@ function demoPost(b) {
     pa.weapon = autoBy(b.automaton).name; demoDb.save(db);
     return { ok: true };
   }
+  if (b.action === 'pet') {
+    var pp = db.players[nick]; if (!pp) return { ok: false, error: 'no_player' };
+    if (!petBy(b.pet)) return { ok: false, error: 'bad_pet' };
+    if (pp.pet) return { ok: false, error: 'already' };
+    pp.pet = petBy(b.pet).name; demoDb.save(db);
+    return { ok: true };
+  }
   if (b.action === 'seen') {
     var pz = db.players[nick]; if (!pz) return { ok: false, error: 'no_player' };
     pz.seen = (b.seen || []).slice(); demoDb.save(db);
@@ -399,13 +412,20 @@ function lvlGain(id) {
   return gain;
 }
 function questView(q) {
-  var c = clsKey(), v = { id: q.id, tag: q.tag, title: q.title, task: q.task, lvl: q.lvl, proof: q.proof, boss: q.boss, links: q.links };
+  var c = clsKey(), v = { id: q.id, tag: q.tag, title: q.title, task: q.task, more: q.more, shots: q.shots, lvl: q.lvl, proof: q.proof, boss: q.boss, links: q.links };
   if (q.byClass) {
     var b = q.byClass[c] || q.byClass.packer; v.title = b.title; v.task = b.task;
     if (b.links) v.links = b.links;
     if (b.proof) v.proof = b.proof;
   }
   return v;
+}
+// подробности задания: вводная, список и пояснение после него
+function taskMore(v) {
+  var m = v.more; if (!m) return '';
+  return (m.lead ? '<p class="ug-p" style="margin-top:10px">' + esc(m.lead) + '</p>' : '') +
+    (m.items ? '<ol class="ug-task-list">' + m.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
+    (m.after ? '<p class="ug-p">' + esc(m.after) + '</p>' : '');
 }
 function questState(id) {
   var st = (S.player && S.player.quests && S.player.quests[id]) || '';
@@ -1398,7 +1418,14 @@ function segsHtml(l) {
   }
   return h;
 }
+function petSync() {
+  if (S.petSynced || !S.player || String(S.player.pet || '').trim()) return;
+  var x = petOf(); if (!x) return;
+  S.petSynced = true; S.player.pet = x.name;
+  apiPost({ action: 'pet', nick: S.nick, pet: x.name }).catch(function () {});
+}
 function screenDash() {
+  petSync();
   S.screen = 'dash';
   music.showBtn();
   var k = clsKey(), g = genKey(), c = CLASSES[k] || CLASSES.packer, lvl = level();
@@ -1636,6 +1663,8 @@ function petPick() {
   }
   // выбор пишется в список «показано» (он уходит в таблицу), поэтому переживёт смену устройства
   markSeen(seenIds().concat(['ach:pet-' + x.id]));
+  if (S.player) S.player.pet = x.name;
+  apiPost({ action: 'pet', nick: S.nick, pet: x.name }).catch(function () {});
   petRefresh();
   closeModal();
   achievement(x.name + ' теперь с тобой', 'Питомец выбран');
@@ -1826,7 +1855,7 @@ function questInfo(id) {
   var dl = S.settings[id] && S.settings[id].deadline;
   modal('<div class="ug-kicker">// ' + esc(v.tag) + (lvlGain(id) ? ' · +' + lvlGain(id) + ' к уровню' : '') + '</div>' +
     '<h2 class="ug-h2">' + esc(v.title) + '</h2>' +
-    '<p class="ug-p">' + esc(v.task) + '</p>' +
+    '<p class="ug-p">' + esc(v.task) + '</p>' + taskMore(v) +
     '<div class="ug-q-state is-' + st + '" style="margin-top:18px">' + ico(STATE_ICON[st]) + '<span>' + esc(stTxt) + (dl ? ' Дедлайн: ' + esc(dl) + '.' : '') + '</span></div>' +
     (st === 'active' && q.auto ? '<div class="ug-dialog-actions"><button class="ug-btn" data-act="' + (id === 'guide' ? 'guide' : 'origin') + '">' + (id === 'guide' ? 'Открыть правила' : 'Открыть историю') + '</button></div>' :
      st === 'active' || st === 'rework' ? '<div class="ug-dialog-actions"><button class="ug-btn" data-act="quest" data-q="' + id + '">Сдать квест</button></div>' : ''));
@@ -2035,6 +2064,17 @@ var CHAPTERS = {
         'Всё это время ты ' + gw('работал', 'работала') + ' на других. Теперь звёздный челнок «Бродяга» везёт тебя домой на Ноктюрн. Лететь всю неделю, и это время ты потратишь на себя.',
         'В пути ты собираешь свой именной маяк: кто ты, какие у тебя услуги, какие работы за плечами и сколько стоит твой труд. Когда челнок сядет на Ноктюрне, маяк должен гореть: там начнётся поиск заказчиков.',
         'Главный квест недели — сайт-портфолио. Когда Гриша его засчитает, персонаж получит 30 уровень. А ещё Ноктюрн славится богатой фауной, так что по завершении главного квеста третьей недели ты сможешь выбрать себе питомца и забрать его с собой.'
+      ]; }
+    }
+  },
+  4: {
+    week: 'q4',
+    hall: {
+      kicker: '// глава 4 · Ноктюрн · Порт Огней', title: 'Зажги сигнальные огни', btn: 'Выйти в порт',
+      text: function () { return [
+        '«Бродяга» сел на Ноктюрне. У каждого, кто сдал квест третьей недели, рядом теперь бежит питомец.',
+        'Челнок приземлился в Порту Огней, главной гавани планеты. Сюда слетаются торговые дома со всей системы, чтобы нанять мастеров. Всю неделю ты учишься находить таких заказчиков и делать так, чтобы они выбирали тебя.',
+        'Главный квест четвёртой недели — зажечь 20 сигнальных огней, то есть сделать 20 действий для поиска клиентов: откликнуться на вакансии, выпустить рилсы или треды, написать холодные сообщения. Когда Гриша засчитает квест, персонаж получит 40 уровень.'
       ]; }
     }
   }
@@ -2394,7 +2434,13 @@ var LESSONS = {
     { id: 'w3-5', title: 'Как заставить ИИ сделать портфолио за вас?', date: '04.12', video: 'https://play.boomstream.net/eo0wf500?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:29accd8a0385aa193043530231c5fb8e/8cVa3JO8-a1.jpg',
       note: { q: 'Где взять скилл «Портфолио Никольского»?', a: 'Он уже ждёт тебя в дашборде персонажа, в разделе «ИИ-скиллы». Там же ссылка на сообщение в чате «Апгрейда» с файлами.', act: 'goto-skills', btn: 'Перейти к скиллам' } }
   ],
-  q4: []
+  q4: [
+    { id: 'w4-1', title: 'Как создавать продающие КП клиентам?', main: true, workshop: true, video: 'https://play.boomstream.net/MXhfGic7?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:03c49e10e98857184458b523fbeeb695/4yuCyH4l-a1.jpg' },
+    { id: 'w4-2', title: 'Запись видео-КП, с которого я продал проект за 350к', video: 'https://play.boomstream.net/h1aOasfX?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:a9ea9e6741e73e9fa1053a8880c4c7b4/gYChYHHl-a1.jpg' },
+    { id: 'w4-3', title: 'ТОП моих способов привлекать клиентов', main: true, date: '13.12', video: '' },
+    { id: 'w4-4', title: 'Как вам искать клиентов? Фокус на 2х источниках', main: true, date: '13.12', video: '' },
+    { id: 'w4-5', title: 'Блог маркетолога — чит-код на очередь из клиентов', personal: true, date: '15.12', video: '' }
+  ]
 };
 // в неделях с ветками классов игрок видит общие уроки и программу одного класса:
 // по умолчанию своего, но может переключиться на другой (выбор запоминается в браузере)
@@ -2427,7 +2473,9 @@ var WEEKS = ['q1', 'q2', 'q3', 'q4'];
 function weekOpen(w) { return !!(S.settings[w] && S.settings[w].open); }
 // уроки первой недели открываются по первым квестам, без галочки в «Настройках»; недели 2–4 по галочке
 function lessonsWeekOpen(w) { return w === 'q1' || weekOpen(w); }
-function lessonReady(l) { return !!(l.video || l.article); }
+function isPersonal() { return (CONFIG.PERSONAL || []).map(function (n) { return String(n).replace(/^@/, '').toLowerCase(); }).indexOf(String(S.nick || '').toLowerCase()) >= 0; }
+function lessonClosed(l) { return !!l.personal && !isPersonal(); }
+function lessonReady(l) { return !!(l.video || l.article) && !lessonClosed(l); }
 function watched(id) { return ((S.player && S.player.lessons) || []).indexOf(id) >= 0; }
 function lessonById(id) {
   var r = null;
@@ -2472,6 +2520,7 @@ function lessonsInner() {
       (lessonsWeekOpen(x) ? '' : ico('lock')) + 'Неделя ' + (i + 1) + '</button>';
   }).join('');
   var done = list.filter(function (l) { return watched(l.id); }).length;
+  var total = list.filter(function (l) { return !lessonClosed(l); }).length;
   var body, gate = !lessonsUnlocked();
   if (gate) body = '<div class="ug-lempty">' + ico('lock') + '<span>Уроки откроются после прохождения первых 4 квестов.</span></div>';
   else if (!open) body = '<div class="ug-lempty">' + ico('lock') + '<span>Уроки этой недели откроются вместе с её квестом.</span></div>';
@@ -2489,7 +2538,9 @@ function lessonsInner() {
       if (np) meta.push(ico('clip') + (np > 1 ? np + ' промпта' : 'промпт'));
       if (nt) meta.push(ico('clip') + (nt > 1 ? nt + ' шаблона' : 'шаблон'));
       var chips = '';
-      if (!ready) chips += '<span class="ug-lchip is-date">' + ico('clock') + (l.date ? 'выйдет ' + esc(l.date) : 'видео скоро') + '</span>';
+      if (l.personal) chips += '<span class="ug-lchip is-personal">' + ico(lessonClosed(l) ? 'lock' : 'star') + 'тариф «Личный»</span>';
+      if (!ready && !lessonClosed(l)) chips += '<span class="ug-lchip is-date">' + ico('clock') + (l.date ? 'выйдет ' + esc(l.date) : 'видео скоро') + '</span>';
+      if (lessonClosed(l) && l.date) chips += '<span class="ug-lchip is-date">' + ico('clock') + 'выйдет ' + esc(l.date) + '</span>';
       if (l.article) chips += '<span class="ug-lchip is-text">' + ico('doc') + 'текстовый урок</span>';
       if (l.workshop) chips += '<span class="ug-lchip is-ws">из воркшопа</span>';
       return '<div class="ug-lrow' + (seen ? ' is-seen' : '') + (isNext ? ' is-next' : '') + (ready ? '' : ' is-soon') + '"' + (ready ? ' data-act="lesson" data-l="' + l.id + '"' : '') + '>' +
@@ -2499,12 +2550,12 @@ function lessonsInner() {
           (l.hint ? '<div class="ug-lhint">' + esc(l.hint) + '</div>' : '') +
           (chips ? '<div class="ug-lchips">' + chips + '</div>' : '') +
           (meta.length ? '<div class="ug-lm">' + meta.join('<i class="ug-dot"></i>') + '</div>' : '') + '</div>' +
-        '<span class="ug-ltag' + (lessonMain(l) ? ' is-main' : '') + '">' + (lessonMain(l) ? 'главный' : 'по желанию') + '</span></div>';
+        '<span class="ug-ltag' + (lessonMain(l) ? ' is-main' : '') + '">' + (lessonMain(l) ? 'главный' : l.personal ? 'бонус' : 'по желанию') + '</span></div>';
     }).join('');
   }
   var accStyle = open && !gate && weekHasClasses(w) ? ' style="--acc:' + CLASSES[lessonCls()].color + '"' : '';
   return '<div class="ug-lwrap"' + accStyle + '><div class="ug-panel-h"><div class="ug-panel-t">Уроки</div>' +
-      (open && list.length && !gate ? '<div class="ug-panel-t">просмотрено ' + done + ' из ' + list.length + '</div>' : '') + '</div>' +
+      (open && list.length && !gate ? '<div class="ug-panel-t">просмотрено ' + done + ' из ' + total + '</div>' : '') + '</div>' +
     '<div class="ug-ltabs">' + tabs + '</div>' + (open && !gate && weekHasClasses(w) ? lessonClsPicker() : '') +
     '<div class="ug-llist">' + body + '</div></div>';
 }
@@ -2769,11 +2820,11 @@ function animateLevel(from, to) {
 /* ---------- сдача квеста ---------- */
 function openQuest(id) {
   var q = questView(QUESTS.filter(function (x) { return x.id === id; })[0]);
-  S.files = []; S.questId = id;
+  S.files = []; S.questId = id; S.maxShots = maxShots(q);
   modal(
     '<div class="ug-kicker">// ' + esc(q.tag) + '</div>' +
     '<h2 class="ug-h2">' + esc(q.title) + '</h2>' +
-    '<p class="ug-p">' + esc(q.task) + '</p>' +
+    '<p class="ug-p">' + esc(q.task) + '</p>' + taskMore(q) +
     (id === 'q0' ? '<div style="margin-top:16px"><a class="ug-btn is-ghost is-small" href="' + esc(CONFIG.CHAT_URL) + '" target="_blank" rel="noopener">' + ico('chat') + 'Открыть чат потока</a></div>' : '') +
     (q.links ? linksForm(q) : q.proof === 'site' ? siteForm(q) : uploadForm(q)) +
     '<div class="ug-err" id="ug-qerr"></div>' +
@@ -2817,14 +2868,17 @@ function siteForm(q) {
     '<div class="ug-label" style="margin-top:18px">Комментарий (необязательно)</div>' +
     '<label class="ug-field"><textarea id="ug-comment" rows="2" maxlength="1500" placeholder="Если хочешь что-то добавить"></textarea></label>';
 }
+// сколько скриншотов можно приложить к квесту: обычно 3, к квесту четвёртой недели 20
+function maxShots(q) { return (q && q.shots) || 3; }
 function uploadForm(q) {
+  var many = maxShots(q) > 3;
   return '<label class="ug-drop" id="ug-drop">' + ico('upload') +
-      '<div class="ug-drop-t">Прикрепи скриншот</div>' +
-      '<div class="ug-drop-d">До 3 изображений. На компьютере можно перетащить файл или вставить через Ctrl+V.</div>' +
+      '<div class="ug-drop-t">' + (many ? 'Прикрепи скриншоты' : 'Прикрепи скриншот') + '</div>' +
+      '<div class="ug-drop-d">До ' + maxShots(q) + ' изображений' + (many ? ', можно выбрать сразу несколько' : '') + '. На компьютере можно перетащить файлы или вставить через Ctrl+V.</div>' +
       '<input type="file" accept="image/*" multiple id="ug-file"></label>' +
     '<div class="ug-thumbs" id="ug-thumbs"></div>' +
-    '<div class="ug-label" style="margin-top:18px">Комментарий' + (q.proof === 'file' ? ' (необязательно)' : ' или ссылка на работу') + '</div>' +
-    '<label class="ug-field"><textarea id="ug-comment" rows="2" maxlength="2000" placeholder="' + (q.proof === 'file' ? 'Если хочешь что-то добавить' : 'Ссылка на Notion, сайт, документ…') + '"></textarea></label>';
+    '<div class="ug-label" style="margin-top:18px">Комментарий' + (q.proof === 'file' || q.shots ? ' (необязательно)' : ' или ссылка на работу') + '</div>' +
+    '<label class="ug-field"><textarea id="ug-comment" rows="2" maxlength="2000" placeholder="' + (q.proof === 'file' || q.shots ? 'Если хочешь что-то добавить' : 'Ссылка на Notion, сайт, документ…') + '"></textarea></label>';
 }
 // файлы читаем через FileReader в data-URL: blob-ссылки блокируются в некоторых окнах (превью, встроенные браузеры)
 function addFiles(list) {
@@ -2834,7 +2888,7 @@ function addFiles(list) {
       if (!/\.html?$/i.test(f.name || '') && f.type !== 'text/html') return;
       if ((f.size || 0) > 6 * 1024 * 1024) { var e = root.querySelector('#ug-qerr'); if (e) e.textContent = 'Файл больше 6 МБ. Пришли ссылку на сайт или уменьши файл.'; return; }
       S.files = [];
-    } else if (S.files.length >= 3 || (f.type && !/^image\//.test(f.type))) return;
+    } else if (S.files.length >= (S.maxShots || 3) || (f.type && !/^image\//.test(f.type))) return;
     var item = { name: f.name || (html ? 'site.html' : 'screenshot'), type: html ? 'text/html' : (f.type || 'image/jpeg'), dataUrl: '', size: f.size || 0, html: html };
     S.files.push(item);
     var r = new FileReader();
@@ -2851,6 +2905,7 @@ function renderThumbs() {
       f.dataUrl ? '<img src="' + f.dataUrl + '" alt="">' : '<span class="ug-thumb-wait mono">' + (f.failed ? 'ошибка' : '...') + '</span>';
     return '<div class="ug-thumb' + (f.html ? ' is-file' : '') + '">' + inner + '<button data-act="rm-file" data-i="' + i + '" aria-label="Убрать">' + ico('x') + '</button></div>';
   }).join('');
+  if ((S.maxShots || 3) > 3 && S.files.length) box.insertAdjacentHTML('afterbegin', '<div class="ug-thumbs-n mono">прикреплено ' + S.files.length + ' из ' + S.maxShots + '</div>');
   var err = root.querySelector('#ug-qerr');
   if (err) err.textContent = S.files.some(function (f) { return f.failed; }) ? 'Этот файл не получилось прочитать. Попробуй другой скриншот.' : '';
   updateSend();
@@ -2872,11 +2927,11 @@ function canSend() {
   var ready = S.files.filter(function (f) { return f.dataUrl && !f.failed; }).length;
   var loading = S.files.some(function (f) { return !f.dataUrl && !f.failed; });
   if (loading) return false;
-  return q && q.proof === 'file' ? ready > 0 : (ready > 0 || hasText);
+  return q && (q.proof === 'file' || q.shots) ? ready > 0 : (ready > 0 || hasText);
 }
 function updateSend() { var b = root.querySelector('#ug-qsend'); if (b) b.disabled = !canSend(); }
 
-function compress(f) {
+function compress(f, small) {
   return new Promise(function (resolve, reject) {
     var raw = f.dataUrl.split(',')[1] || '';
     var fallback = function () {
@@ -2887,11 +2942,11 @@ function compress(f) {
     var img = new Image();
     img.onload = function () {
       try {
-        var max = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var max = small ? 1400 : 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
         var cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
         var c2 = cv.getContext('2d'); c2.fillStyle = '#fff'; c2.fillRect(0, 0, cv.width, cv.height);
         c2.drawImage(img, 0, 0, cv.width, cv.height);
-        resolve({ name: 'screenshot.jpg', mime: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.85).split(',')[1] });
+        resolve({ name: 'screenshot.jpg', mime: 'image/jpeg', data: cv.toDataURL('image/jpeg', small ? 0.78 : 0.85).split(',')[1] });
       } catch (e) { fallback(); }
     };
     img.onerror = fallback;
@@ -2925,9 +2980,9 @@ function sendQuest(btn) {
     }).join('\n') +
       (comment ? '\nКомментарий: ' + comment : '');
   }
-  btn.classList.add('is-loading'); btn.textContent = 'Отправка';
+  btn.classList.add('is-loading'); btn.textContent = S.files.length > 3 ? 'Отправка, до минуты' : 'Отправка';
   var ready = S.files.filter(function (f) { return f.dataUrl && !f.failed; });
-  Promise.all(ready.map(function (f) { return f.html ? Promise.resolve({ name: f.name, mime: 'text/html', data: f.dataUrl.split(',')[1] || '' }) : compress(f); }))
+  Promise.all(ready.map(function (f) { return f.html ? Promise.resolve({ name: f.name, mime: 'text/html', data: f.dataUrl.split(',')[1] || '' }) : compress(f, ready.length > 3); }))
     .catch(function (e) { e.stage = 'file'; throw e; })
     .then(function (files) { return apiPost({ action: 'submit', nick: S.nick, quest: id, comment: comment || (btn.getAttribute('data-demo') ? 'демо' : ''), files: files }); })
     .then(function (res) {
@@ -2943,7 +2998,7 @@ function sendQuest(btn) {
         return;
       }
       btn.classList.remove('is-loading'); btn.textContent = 'Выполнить';
-      var map = { quest_locked: 'Этот квест ещё закрыт.', already_done: 'Этот квест уже засчитан.', empty: 'Прикрепи скриншот.' };
+      var map = { quest_locked: 'Этот квест ещё закрыт.', already_done: 'Этот квест уже засчитан.', empty: 'Прикрепи скриншот.', too_big: 'Скриншоты получились слишком тяжёлыми. Убери несколько и отправь ещё раз.' };
       err.textContent = (res && map[res.error]) || 'Не получилось отправить. Попробуй ещё раз.';
     })
     .catch(function (e) {
