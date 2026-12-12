@@ -1249,3 +1249,7 @@
   #ug-root .ug-ap-hero .ug-portrait img{object-position:center bottom}
   #ug-root .ug-ap-hero .ug-auto-layer{top:auto;bottom:0;transform:none}
 }
+#ug-root .ug-lchip.is-personal{color:#ffd23f;border-color:rgba(255,210,63,.45);background:rgba(255,210,63,.08)}
+#ug-root .ug-task-list{margin:8px 0 10px;padding-left:22px;color:var(--text,#e6e6f0);font-size:15px;line-height:1.55}
+#ug-root .ug-task-list li{margin:2px 0}
+#ug-root .ug-thumbs-n{flex-basis:100%;font-size:11px;letter-spacing:.08em;color:var(--muted)}
