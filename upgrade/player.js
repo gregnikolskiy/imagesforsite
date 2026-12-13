@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612120631',
+  BUILD: '202612131023',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -2437,8 +2437,8 @@ var LESSONS = {
   q4: [
     { id: 'w4-1', title: 'Как создавать продающие КП клиентам?', main: true, workshop: true, video: 'https://play.boomstream.net/MXhfGic7?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:03c49e10e98857184458b523fbeeb695/4yuCyH4l-a1.jpg' },
     { id: 'w4-2', title: 'Запись видео-КП, с которого я продал проект за 350к', video: 'https://play.boomstream.net/h1aOasfX?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:a9ea9e6741e73e9fa1053a8880c4c7b4/gYChYHHl-a1.jpg' },
-    { id: 'w4-3', title: 'ТОП моих способов привлекать клиентов', main: true, date: '13.12', video: '' },
-    { id: 'w4-4', title: 'Как вам искать клиентов? Фокус на 2х источниках', main: true, date: '13.12', video: '' },
+    { id: 'w4-3', title: 'ТОП моих способов привлекать клиентов', main: true, video: 'https://play.boomstream.net/rVD5sbtD?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:4b877b61ea15f7c63c077b3a771c86e4/wgl0d2ip-a1.jpg' },
+    { id: 'w4-4', title: 'Как вам искать клиентов? Фокус на 2х источниках', main: true, video: 'https://play.boomstream.net/NoZXrWqJ?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:9f1e98e9f46316394ce66a8866e8cdba/1EQhN57f-a1.jpg' },
     { id: 'w4-5', title: 'Блог маркетолога — чит-код на очередь из клиентов', personal: true, date: '15.12', video: '' }
   ]
 };
