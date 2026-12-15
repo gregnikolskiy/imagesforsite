@@ -4,7 +4,7 @@
 /* ================= НАСТРОЙКИ ================= */
 var CONFIG = {
   // метка сборки: вкладка сверяет её с version.txt рядом с player.js и сама перезагружается после обновления
-  BUILD: '202612131023',
+  BUILD: '202612150938',
   // URL веб-приложения Google Apps Script (…/exec). Пока пусто, страница работает в демо-режиме.
   API_URL: 'https://script.google.com/macros/s/AKfycbwVcbeIXzzxV-jEmRPfp96IFKkWv09D9UbQgwCD_JojGyjFizNrcEXsxx-NA_AVifsvdA/exec',
   // Адрес этой страницы, из него собирается личная ссылка игрока
@@ -22,8 +22,6 @@ var CONFIG = {
   // Фоны: город (вход и загрузка), деревня (лор), родная планета персонажа (окно «История персонажа»)
   CITY_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/city.jpg',
   // картинки глав: паром и новая локация
-  // ники учеников на тарифе «Личный», им открыты уроки с пометкой personal: true
-  PERSONAL: [],
   CHAPTER_IMAGES: { 2: { ferry: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-ferry.jpg', hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch2-hall.jpg' }, 3: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch3-hall.jpg' }, 4: { hall: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/ch4-hall.jpg' } },
   VILLAGE_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/village.jpg',
   ORIGIN_IMAGE: 'https://cdn.jsdelivr.net/gh/gregnikolskiy/imagesforsite@main/upgrade/origin.jpg',
@@ -302,7 +300,9 @@ var demoDb = {
   view: function (p) {
     var sheet = {};
     SHEET_FIELDS.forEach(function (f) { if (!f.priv) sheet[f.key] = p.sheet[f.key] || ''; });
-    return { nick: p.nick, gender: p.gender, 'class': p['class'], quests: Object.assign({}, p.quests), sheet: sheet, pet: p.pet || '', weapon: p.weapon || '', seen: (p.seen || []).slice(), pinSet: !!p.pin, lessons: (p.lessons || []).slice(), achievements: (p.achievements || []).slice() };
+    return { nick: p.nick, gender: p.gender, 'class': p['class'], quests: Object.assign({}, p.quests), sheet: sheet, pet: p.pet || '', weapon: p.weapon || '', seen: (p.seen || []).slice(), pinSet: !!p.pin, lessons: (p.lessons || []).slice(), achievements: (p.achievements || []).slice(),
+      // в демо урок «Личного» тарифа открыт, вместо настоящего видео стоит первый урок недели
+      personal: true, secret: { 'w4-5': { video: LESSONS.q4[0].video, cover: LESSONS.q4[0].cover } } };
   }
 };
 function demoAuth(p, pin) {
@@ -2439,7 +2439,7 @@ var LESSONS = {
     { id: 'w4-2', title: 'Запись видео-КП, с которого я продал проект за 350к', video: 'https://play.boomstream.net/h1aOasfX?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:a9ea9e6741e73e9fa1053a8880c4c7b4/gYChYHHl-a1.jpg' },
     { id: 'w4-3', title: 'ТОП моих способов привлекать клиентов', main: true, video: 'https://play.boomstream.net/rVD5sbtD?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:4b877b61ea15f7c63c077b3a771c86e4/wgl0d2ip-a1.jpg' },
     { id: 'w4-4', title: 'Как вам искать клиентов? Фокус на 2х источниках', main: true, video: 'https://play.boomstream.net/NoZXrWqJ?title=0', cover: 'https://bs.boomstream.com/balancer/size:300/hash:9f1e98e9f46316394ce66a8866e8cdba/1EQhN57f-a1.jpg' },
-    { id: 'w4-5', title: 'Блог маркетолога — чит-код на очередь из клиентов', personal: true, date: '15.12', video: '' }
+    { id: 'w4-5', title: 'Блог маркетолога — чит-код на очередь из клиентов', personal: true, video: '' }
   ]
 };
 // в неделях с ветками классов игрок видит общие уроки и программу одного класса:
@@ -2473,9 +2473,16 @@ var WEEKS = ['q1', 'q2', 'q3', 'q4'];
 function weekOpen(w) { return !!(S.settings[w] && S.settings[w].open); }
 // уроки первой недели открываются по первым квестам, без галочки в «Настройках»; недели 2–4 по галочке
 function lessonsWeekOpen(w) { return w === 'q1' || weekOpen(w); }
-function isPersonal() { return (CONFIG.PERSONAL || []).map(function (n) { return String(n).replace(/^@/, '').toLowerCase(); }).indexOf(String(S.nick || '').toLowerCase()) >= 0; }
-function lessonClosed(l) { return !!l.personal && !isPersonal(); }
-function lessonReady(l) { return !!(l.video || l.article) && !lessonClosed(l); }
+// урок тарифа «Личный»: ссылку на видео отдаёт только скрипт таблицы и только тем, кто есть во вкладке «Личный»
+function isPersonal() { return !!(S.player && S.player.personal); }
+function applySecret(l) {
+  if (!l.personal) return l;
+  var x = (S.player && S.player.secret && S.player.secret[l.id]) || null;
+  l.video = x && x.video ? String(x.video) : ''; if (x && x.cover) l.cover = String(x.cover);
+  return l;
+}
+function lessonClosed(l) { applySecret(l); return !!l.personal && !isPersonal(); }
+function lessonReady(l) { applySecret(l); return !!(l.video || l.article) && !lessonClosed(l); }
 function watched(id) { return ((S.player && S.player.lessons) || []).indexOf(id) >= 0; }
 function lessonById(id) {
   var r = null;
@@ -2647,7 +2654,7 @@ function materialHtml(m) {
 }
 function openLesson(id) {
   var f = lessonById(id); if (!f) return;
-  var l = f.l;
+  var l = applySecret(f.l); if (lessonClosed(l)) return;
   var week = WEEKS.indexOf(f.w) + 1, srcv = videoSource(l.video), vid = srcv.id;
   modal('<div class="ug-kicker">// неделя ' + week + ' · урок ' + f.n + (lessonMain(l) ? ' · главный' : '') + '</div>' +
     '<h2 class="ug-h2">' + esc(l.title) + '</h2>' +
